@@ -37,9 +37,10 @@ const nextConfig: NextConfig = {
           {key: 'Content-Disposition', value: 'attachment'},
           {key: 'X-Content-Type-Options', value: 'nosniff'},
           {key: 'X-Robots-Tag', value: 'noindex'},
-          {key: 'Cache-Control', value: 'public, max-age=31536000, immutable'},
-          // Edge TTL stays short: a 404 cached before a release deploy finishes must not stick for a year.
+          // Keep CDN + CF TTL short: a 404 raced before the APK lands must not stick for a year.
+          {key: 'Cache-Control', value: 'public, max-age=300, stale-while-revalidate=86400'},
           {key: 'Vercel-CDN-Cache-Control', value: 'max-age=300'},
+          {key: 'CDN-Cache-Control', value: 'max-age=300'},
         ],
       },
     ]
