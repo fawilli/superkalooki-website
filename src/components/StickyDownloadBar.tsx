@@ -6,7 +6,7 @@ import {ANDROID_DOWNLOAD_PUBLIC} from '@/lib/android'
 import {appStoreUrl} from '@/lib/app-store'
 import {useClientPlatform} from '@/hooks/useClientPlatform'
 import {useRelatedAppInstalled} from '@/hooks/useRelatedAppInstalled'
-import Link from 'next/link'
+import {Link} from '@/i18n/navigation'
 import {useEffect, useState} from 'react'
 
 /**

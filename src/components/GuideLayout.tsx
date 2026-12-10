@@ -5,7 +5,7 @@ import {SiteHeader} from '@/components/SiteHeader'
 import {StoreBadges} from '@/components/StoreBadges'
 import type {AppStoreCampaign} from '@/lib/app-store'
 import {GUIDE_LINKS} from '@/lib/jamaican-kalooki'
-import Link from 'next/link'
+import {Link} from '@/i18n/navigation'
 import type {ReactNode} from 'react'
 
 type Props = {
