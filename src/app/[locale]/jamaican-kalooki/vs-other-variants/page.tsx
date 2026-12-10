@@ -57,7 +57,7 @@ export default function VsOtherVariantsPage() {
   return (
     <GuideLayout
       currentPath="/jamaican-kalooki/vs-other-variants/"
-      eyebrow="Compare"
+      eyebrow={t('s8d105cf4')}
       jsonLd={jsonLd}
       summary={L(AI_SUMMARY)}
       title={t('sa036912e')}
@@ -73,7 +73,7 @@ export default function VsOtherVariantsPage() {
             <tr>
               <th></th>
               <th>{t('s8471d5e0')}</th>
-              <th>Kalooki 40 / 51</th>
+              <th>{t('sdb7280ae')}</th>
               <th>{t('s7fcafbd9')}</th>
             </tr>
           </thead>
@@ -95,13 +95,13 @@ export default function VsOtherVariantsPage() {
       <h2>{t('sf6973d67')}</h2>
       <p>{L(DIFFERENTIATION_FAQS)[2].answer}</p>
 
-      <h2>What about Kalooki 40 and 51?</h2>
+      <h2>{t('sa5ee0cd7')}</h2>
       <p>{L(DIFFERENTIATION_FAQS)[3].answer}</p>
 
       <p>
-        Want the full contract list and penalties? See the <Link href="/rules/">{t('s54a982b4')}</Link>. For
-        how points work, read <Link href="/jamaican-kalooki/scoring/">scoring &amp; deadwood</Link>. Or{' '}
-        <Link href="/play/">play Super Kalooki</Link>.
+        {t('s8280af94')} <Link href="/rules/">{t('s54a982b4')}</Link>. For
+        how points work, read <Link href="/jamaican-kalooki/scoring/">{t('s84bf10e8')}</Link>. Or{' '}
+        <Link href="/play/">{t('s3b588926')}</Link>.
       </p>
     </GuideLayout>
   )

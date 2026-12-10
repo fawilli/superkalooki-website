@@ -55,7 +55,7 @@ export default async function FaqPage() {
             {t('sd790b402')}
           </h1>
           <p className="text-text-mid mt-4 mb-0 leading-relaxed">
-            Short answers about Jamaican Kalooki (Contract Rummy) and Super Kalooki. For the full ruleset see{' '}
+            {t('s2b1b5ddd')}{' '}
             <Link className="text-green-link font-semibold hover:text-gold-deep underline-offset-2 hover:underline" href="/rules/">
               {t('s7767cd96')}
             </Link>{' '}

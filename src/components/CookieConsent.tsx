@@ -6,6 +6,7 @@ import {
   readConsent,
   writeConsent,
 } from '@/lib/consent'
+import {useTranslations} from 'next-intl'
 import {Link} from '@/i18n/navigation'
 import {useEffect, useState} from 'react'
 
@@ -162,13 +163,14 @@ export function CookieConsent() {
 }
 
 export function CookieSettingsLink({className = ''}: {className?: string}) {
+  const t = useTranslations()
   return (
     <button
       className={`bg-transparent border-0 p-0 cursor-pointer text-inherit font-inherit ${className}`}
       type="button"
       onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS_EVENT))}
     >
-      Cookie settings
+      {t('s9e0cba87')}
     </button>
   )
 }

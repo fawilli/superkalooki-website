@@ -95,7 +95,7 @@ export default function RulesPage() {
 
         <aside className="rounded-xl border border-gold/35 bg-gold/10 px-4 py-4 mb-8">
           <p className="text-[0.7rem] font-medium tracking-[0.16em] uppercase text-gold-deep m-0 mb-2">
-            Not Kalooki 40 or 51
+            {t('sffad58fe')}
           </p>
           <p className="text-[0.95rem] leading-relaxed text-text-mid m-0">{L(NOT_KALOOKI_40_51)}</p>
         </aside>

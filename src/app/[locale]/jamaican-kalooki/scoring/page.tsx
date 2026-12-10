@@ -60,14 +60,13 @@ export default function ScoringPage() {
   return (
     <GuideLayout
       currentPath="/jamaican-kalooki/scoring/"
-      eyebrow="Scoring"
+      eyebrow={t('sa6e081bd')}
       jsonLd={jsonLd}
       summary={`${L(AI_SUMMARY)} Scoring is based on deadwood left in hand when someone goes out; lowest total after nine deals wins.`}
       title={t('sab12eaab')}
     >
       <p>
-        In Jamaican Kalooki, you do <strong>not</strong> win by racing to 40 or 51 points. You win by finishing nine
-        contract deals with the <strong>lowest cumulative score</strong>. Points are penalties for cards left in hand
+        {t('sd36e318a')} <strong>not</strong> {t('s3583e7e4')} <strong>{t('sb5dc61a4')}</strong>. Points are penalties for cards left in hand
         (deadwood) and for rule violations.
       </p>
 
@@ -82,22 +81,22 @@ export default function ScoringPage() {
         <tbody>
           <tr>
             <td>{t('sa09fb412')}</td>
-            <td>50 pts</td>
+            <td>{t('s29822be3')}</td>
           </tr>
           <tr>
             <td>{t('s4fc3e4b6')}</td>
-            <td>15 pts</td>
+            <td>{t('se35e483d')}</td>
           </tr>
           <tr>
             <td>{t('se43100e4')}</td>
-            <td>10 pts</td>
+            <td>{t('sd9f1abbd')}</td>
           </tr>
           <tr>
             <td>2–9</td>
             <td>{t('s40f9155a')}</td>
           </tr>
           <tr>
-            <td>Red Ace</td>
+            <td>{t('s399b8500')}</td>
             <td>1 pt</td>
           </tr>
         </tbody>
@@ -112,9 +111,8 @@ export default function ScoringPage() {
 
       <h2>{t('s90d2d3a0')}</h2>
       <p>
-        Going out on the same turn you first lay your contract is <strong>down and out</strong>. Opponents score{' '}
-        <strong>double</strong> deadwood for that round, and you take a <strong>−50</strong> bonus off your score —
-        double pain for the table, and a clean cushion for the winner.
+        {t('s79163163')} <strong>{t('s4b1a714b')}</strong>{t('s8a626194')}{' '}
+        <strong>{t('sbdb36bb2')}</strong> {t('s3117e9fe')} <strong>−50</strong> {t('sc0e4cb07')}
       </p>
 
       <h2>{t('s633f6f84')}</h2>
@@ -126,8 +124,8 @@ export default function ScoringPage() {
       </ul>
 
       <p>
-        Full contract tables and turn structure live in the{' '}
-        <Link href="/rules/">{t('s54a982b4')}</Link>. Ready to practice?{' '}
+        {t('s179b861a')}{' '}
+        <Link href="/rules/">{t('s54a982b4')}</Link>{t('sa95425a7')}{' '}
         <Link href="/play/">{t('s151b5d74')}</Link>.
       </p>
     </GuideLayout>

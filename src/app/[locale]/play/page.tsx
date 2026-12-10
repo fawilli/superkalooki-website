@@ -111,9 +111,9 @@ export default async function PlayPage({searchParams}: {searchParams: PlaySearch
               href="https://developers.google.com/search/docs/appearance/ai-features"
               rel="noopener noreferrer"
             >
-              people-first, crawlable, snippet-eligible
+              {t('sc81e050e')}
             </a>{' '}
-            pages as Search — not a special llms.txt file.
+            {t('s63649dbd')}
           </p>
 
           <div className="grid sm:grid-cols-2 gap-10 items-center mb-14">
@@ -129,16 +129,16 @@ export default async function PlayPage({searchParams}: {searchParams: PlaySearch
                 Open the Super Kalooki App Store listing and tap Get. The app is free on iPhone and iPad. Entertainment
                 only — no real money, gambling, or prizes. Practice{' '}
                 <Link className="text-gold font-semibold no-underline hover:text-gold-lt" href="/jamaican-kalooki/tacking/">
-                  call and tack
+                  {t('s18144a08')}
                 </Link>{' '}
-                in Solo, then host a live table.
+                {t('s01accb32')}
               </p>
               <ul className="text-ivory/60 leading-relaxed space-y-2 list-disc pl-5 m-0">
-                <li>Nine contract deals (333 → 4444)</li>
+                <li>{t('s900c060e')}</li>
                 <li>
-                  Sets, runs, calling, and{' '}
+                  {t('s7801c899')}{' '}
                   <Link className="text-gold font-semibold no-underline hover:text-gold-lt" href="/jamaican-kalooki/tacking/">
-                    tacking
+                    {t('sae625366')}
                   </Link>
                 </li>
                 <li>{t('s9b8f9e68')}</li>

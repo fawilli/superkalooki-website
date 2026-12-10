@@ -58,7 +58,7 @@ export default function JamaicanKalookiHubPage() {
   return (
     <GuideLayout
       currentPath="/jamaican-kalooki/"
-      eyebrow="Jamaican Kalooki"
+      eyebrow={t('s8471d5e0')}
       jsonLd={jsonLd}
       summary={L(AI_SUMMARY)}
       title={t('sb174b56d')}
@@ -69,17 +69,17 @@ export default function JamaicanKalookiHubPage() {
       <h2>{t('sa41054ea')}</h2>
       <p>
         At a Jamaican Kalooki table you are not racing to hit 40 or 51. You work through nine deals. Each deal asks for
-        a different <strong>contract</strong> — a mix of sets (threes) and runs (fours). Lay that contract, shed your
+        a different <strong>{t('sd61ceadb')}</strong> — a mix of sets (threes) and runs (fours). Lay that contract, shed your
         cards, and keep the deadwood low. When the ninth deal ends, the lowest score wins.
       </p>
       <p>
         {t('sce7b95f7')}
       </p>
       <p>
-        Ready for detail? Read the <Link href="/rules/">full rules</Link>,{' '}
-        <Link href="/jamaican-kalooki/tacking/">call and tack</Link>, see{' '}
-        <Link href="/jamaican-kalooki/vs-other-variants/">how it differs from other Kalooki</Link>, or{' '}
-        <Link href="/play/">download Super Kalooki</Link>.
+        {t('s58f23e37')} <Link href="/rules/">{t('s744888c3')}</Link>,{' '}
+        <Link href="/jamaican-kalooki/tacking/">{t('s18144a08')}</Link>{t('sdaa1c268')}{' '}
+        <Link href="/jamaican-kalooki/vs-other-variants/">{t('s02719b45')}</Link>, or{' '}
+        <Link href="/play/">{t('s14cad30c')}</Link>.
       </p>
 
       <h2>{t('sbe47b281')}</h2>

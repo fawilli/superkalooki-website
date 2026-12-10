@@ -73,7 +73,7 @@ export default function AndroidDownloadPage() {
             )}
 
             <p className="text-ivory/55 text-sm m-0">
-              On iPhone or iPad, use the{' '}
+              {t('s873b4943')}{' '}
               <Link className="text-gold hover:text-gold-lt" href="/play/">
                 {t('s43ec567c')}
               </Link>

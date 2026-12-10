@@ -163,23 +163,23 @@ export default async function HomePage() {
                 {t('sb88f08e0')}
               </h2>
               <p className="text-ivory/65 leading-relaxed mb-4">
-                Jamaican Kalooki (also spelled Kaluki) is <strong className="text-ivory/90 font-medium">{t('s7fcafbd9')}</strong>{' '}
-                with Jamaican rules: nine deals, each with a contract of{' '}
+                {t('sd99289a8')} <strong className="text-ivory/90 font-medium">{t('s7fcafbd9')}</strong>{' '}
+                {t('s10a1e830')}{' '}
                 <strong className="text-ivory/90 font-medium">sets</strong> and{' '}
                 <strong className="text-ivory/90 font-medium">runs</strong>. Meet the contract, go out, keep your score
                 low. After nine deals, lowest total wins — not a race to 40 or 51.
               </p>
               <p className="text-ivory/65 leading-relaxed mb-6">
-                Super Kalooki is that table on iOS and Android — calls, private live games, and solo practice against bots. Start with{' '}
+                {t('sd609e1d3')}{' '}
                 <Link
                   className="text-gold hover:text-gold-lt underline-offset-2 hover:underline"
                   href="/jamaican-kalooki/"
                 >
                   {t('sb174b56d')}
                 </Link>{' '}
-                or the{' '}
+                {t('s6f0b2ce2')}{' '}
                 <Link className="text-gold hover:text-gold-lt underline-offset-2 hover:underline" href="/rules/">
-                  full rules
+                  {t('s744888c3')}
                 </Link>
                 .
               </p>
@@ -229,27 +229,27 @@ export default async function HomePage() {
             <div className="space-y-14 lg:space-y-20">
               <FeatureRow
                 alt={t('s5969f042')}
-                body="Draw from the stock or take the discard, then lay sets and runs to meet that deal’s contract. Call when you can — then discard to stay lean."
+                body={t('sa6725afa')}
                 href="/rules/"
                 image="/marketing/sk18-contract.jpg"
-                linkLabel="See contracts & scoring"
+                linkLabel={t('s7fe4c6e1')}
                 title={t('s5dfc0e6a')}
               />
               <FeatureRow
                 alt={t('s72f1ab32')}
-                body="Track every round on a live scoreboard. Nine deals, changing contracts (333 through the full run), lowest cumulative score wins the match."
+                body={t('s348cbed8')}
                 href="/rules/"
                 image="/marketing/sk18-scorecard.jpg"
-                linkLabel="How scoring works"
+                linkLabel={t('sb83df9ed')}
                 reverse
                 title={t('sf3ddd2d9')}
               />
               <FeatureRow
                 alt={t('sd2b2a11a')}
-                body="Practice solo against Beginner, Intermediate, or Expert bots, or host a private live online table for 4–6 players. Same Kalooki rules either way."
+                body={t('se4a3f96e')}
                 href="/faq/"
                 image="/marketing/sk18-lobby.jpg"
-                linkLabel="Modes & player counts"
+                linkLabel={t('s81fec4ef')}
                 title={t('sc5d2ca91')}
               />
             </div>
@@ -296,7 +296,7 @@ export default async function HomePage() {
                   className="font-display text-[clamp(1.75rem,4vw,2.5rem)] font-normal leading-[1.15] text-ivory max-w-[35ch] text-pretty m-0"
                   id="blog-heading"
                 >
-                  Strategies, etiquette &amp; how to play
+                  {t('sf9b3aa38')}
                 </h2>
               </div>
               <Link
