@@ -20,9 +20,11 @@ export const routing = defineRouting({
 
 export const LOCALE_NAMES: Record<Locale, string> = {
   en: 'English',
-  es: 'Español',
+  es: 'Español (Latinoamérica)',
   pt: 'Português (Brasil)',
   fr: 'Français',
 }
 
-export const OG_LOCALES: Record<Locale, string> = {en: 'en_US', es: 'es_ES', pt: 'pt_BR', fr: 'fr_FR'}
+export const OG_LOCALES: Record<Locale, string> = {en: 'en_US', es: 'es_LA', pt: 'pt_BR', fr: 'fr_FR'}
+
+export const HTML_LANG: Record<Locale, string> = {en: 'en', es: 'es-419', pt: 'pt-BR', fr: 'fr'}

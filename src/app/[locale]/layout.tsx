@@ -3,7 +3,7 @@ import {OpenInAppPrompt} from '@/components/OpenInAppPrompt'
 import {SmartAppBannerMeta} from '@/components/SmartAppBannerMeta'
 import {StickyDownloadBar} from '@/components/StickyDownloadBar'
 import {appleItunesAppMeta, playAppLinkUrl} from '@/lib/app-links'
-import {routing, OG_LOCALES, type Locale} from '@/i18n/routing'
+import {routing, OG_LOCALES, HTML_LANG, type Locale} from '@/i18n/routing'
 import type {Metadata} from 'next'
 import {hasLocale, NextIntlClientProvider} from 'next-intl'
 import {setRequestLocale} from 'next-intl/server'
@@ -76,7 +76,7 @@ export default async function RootLayout({
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
   return (
-    <html lang={locale} className={`${inter.variable}`}>
+    <html lang={HTML_LANG[locale as Locale]} className={`${inter.variable}`}>
       <head>
         <script
           dangerouslySetInnerHTML={{
