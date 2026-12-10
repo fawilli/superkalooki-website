@@ -1,7 +1,8 @@
 'use client'
 
 import {appleItunesAppMeta, appLinkQueryFromSearchParams, playAppLinkUrl} from '@/lib/app-links'
-import {usePathname, useSearchParams} from 'next/navigation'
+import {useSearchParams} from 'next/navigation'
+import {usePathname} from '@/i18n/navigation'
 import {Suspense, useEffect} from 'react'
 
 /**

@@ -2,23 +2,26 @@ import {CookieSettingsLink} from '@/components/CookieConsent'
 import {ANDROID_DOWNLOAD_PUBLIC, ANDROID_PAGE_PATH} from '@/lib/android'
 import {appStoreUrl} from '@/lib/app-store'
 import Image from 'next/image'
-import Link from 'next/link'
+import {useTranslations} from 'next-intl'
+import {Link} from '@/i18n/navigation'
 
-const links = [
-  {href: '/', label: 'Home'},
-  {href: '/jamaican-kalooki/', label: 'Jamaican Kalooki'},
-  {href: '/rules/', label: 'Rules'},
-  {href: '/play/', label: 'Play'},
-  {href: '/blog/', label: 'Blog'},
-  {href: '/faq/', label: 'FAQ'},
-  {href: '/about/', label: 'About'},
-  {href: '/contact/', label: 'Contact'},
-  {href: '/privacy-policy/', label: 'Privacy'},
-  {href: '/terms-and-conditions/', label: 'Terms'},
-  {href: '/cookie-policy/', label: 'Cookies'},
+const linkKeys = [
+  {href: '/', key: 'ui.home'},
+  {href: '/jamaican-kalooki/', key: 's8471d5e0'},
+  {href: '/rules/', key: 'ui.rules'},
+  {href: '/play/', key: 'ui.play'},
+  {href: '/blog/', key: 'ui.blog'},
+  {href: '/faq/', key: 's03688ba6'},
+  {href: '/about/', key: 'ui.about'},
+  {href: '/contact/', key: 'sb37456c4'},
+  {href: '/privacy-policy/', key: 'ui.privacy'},
+  {href: '/terms-and-conditions/', key: 'sa55a275a'},
+  {href: '/cookie-policy/', key: 'ui.cookies'},
 ]
 
 export function SiteFooter() {
+  const t = useTranslations()
+  const links = linkKeys.map((n) => ({href: n.href, label: t(n.key)}))
   return (
     <footer
       className="bg-felt-deep border-t border-white/[0.05] px-5 pt-10 pb-6 md:px-8 md:pt-12 md:pb-8 lg:px-12"
@@ -27,7 +30,7 @@ export function SiteFooter() {
       <div className="flex flex-col gap-7 pb-7 border-b border-white/[0.06] md:flex-row md:items-start md:justify-between">
         <Link
           href="/"
-          aria-label="Super Kalooki – Homepage"
+          aria-label={t('ui.homepage')}
           className="flex items-center gap-3 no-underline min-h-11"
         >
           <Image

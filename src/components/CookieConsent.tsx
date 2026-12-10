@@ -6,7 +6,7 @@ import {
   readConsent,
   writeConsent,
 } from '@/lib/consent'
-import Link from 'next/link'
+import {Link} from '@/i18n/navigation'
 import {useEffect, useState} from 'react'
 
 const GA_MEASUREMENT = 'G-SL2JT4PC9T'

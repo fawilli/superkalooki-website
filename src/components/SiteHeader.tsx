@@ -4,17 +4,19 @@ import {AndroidMark} from '@/components/AndroidMark'
 import {ANDROID_DOWNLOAD_PUBLIC} from '@/lib/android'
 import {appStoreUrl} from '@/lib/app-store'
 import Image from 'next/image'
-import Link from 'next/link'
-import {usePathname, useRouter} from 'next/navigation'
+import {Link} from '@/i18n/navigation'
+import {usePathname, useRouter} from '@/i18n/navigation'
+import {LanguageSwitcher} from '@/components/LanguageSwitcher'
+import {useTranslations} from 'next-intl'
 import {useState, type MouseEvent} from 'react'
 
-const nav = [
-  {href: '/jamaican-kalooki/', label: 'Jamaican Kalooki'},
-  {href: '/rules/', label: 'Rules'},
-  {href: '/play/', label: 'Play'},
-  {href: '/blog/', label: 'Blog'},
-  {href: '/faq/', label: 'FAQ'},
-  {href: '/about/', label: 'About'},
+const navKeys = [
+  {href: '/jamaican-kalooki/', key: 's8471d5e0'},
+  {href: '/rules/', key: 'ui.rules'},
+  {href: '/play/', key: 'ui.play'},
+  {href: '/blog/', key: 'ui.blog'},
+  {href: '/faq/', key: 's03688ba6'},
+  {href: '/about/', key: 'ui.about'},
 ]
 
 const appStoreHref = appStoreUrl('website_header')
@@ -25,6 +27,8 @@ function isCurrent(pathname: string, href: string) {
 }
 
 export function SiteHeader() {
+  const t = useTranslations()
+  const nav = navKeys.map((n) => ({href: n.href, label: t(n.key)}))
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
   const router = useRouter()
@@ -40,7 +44,7 @@ export function SiteHeader() {
         className="sr-only focus:not-sr-only focus:fixed focus:top-[env(safe-area-inset-top)] focus:left-4 focus:z-[200] focus:rounded-control focus:bg-gold focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-text-dark"
         href="#main-content"
       >
-        Skip to content
+        {t('s0a4470d6')}
       </a>
       <nav
         aria-label="Main navigation"
@@ -49,7 +53,7 @@ export function SiteHeader() {
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 lg:px-8">
           <Link
             href="/"
-            aria-label="Super Kalooki – Homepage"
+            aria-label={t('ui.homepage')}
             className="flex min-h-11 shrink-0 items-center gap-3 no-underline"
           >
             <Image
@@ -92,6 +96,7 @@ export function SiteHeader() {
             >
               <InstagramIcon />
             </a>
+            <LanguageSwitcher className="hidden lg:block" />
             {ANDROID_DOWNLOAD_PUBLIC ? <AndroidLink className="hidden lg:inline-flex" /> : null}
             <AppStoreLink />
             <button
