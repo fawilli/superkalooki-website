@@ -1,4 +1,6 @@
+import {getTranslations} from 'next-intl/server'
 import {alternatesFor} from '@/i18n/seo'
+import enMessages from '@/../messages/en.json'
 import {JsonLd} from '@/components/JsonLd'
 import {SiteFooter} from '@/components/SiteFooter'
 import {SiteHeader} from '@/components/SiteHeader'
@@ -7,23 +9,27 @@ import {graphJsonLd, faqPageJsonLd, organizationJsonLd, webPageJsonLd} from '@/l
 import type {Metadata} from 'next'
 import {Link} from '@/i18n/navigation'
 
-const metadata: Metadata = {
-  title: 'FAQ — Jamaican Kalooki & Super Kalooki',
+const metadataFor = (t: (key: string) => string): Metadata => ({
+  title: t('s1d062910'),
   description:
-    'Frequently asked questions about Jamaican Kalooki, Contract Rummy, Kalooki 40/51 differences, and the Super Kalooki app for iOS and Android.',
-}
+    t('sa838ff2b'),
+})
+
+const metadata = metadataFor((key) => enMessages[key as keyof typeof enMessages] as string)
 
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params
-  return {...metadata, alternates: alternatesFor(locale, '/faq/')}
+  const t = await getTranslations({locale})
+  return {...metadataFor(t), alternates: alternatesFor(locale, '/faq/')}
 }
 
 export default async function FaqPage() {
+  const t = await getTranslations()
   const items = await getFaqItems()
   const jsonLd = graphJsonLd([
     organizationJsonLd(),
     webPageJsonLd({
-      name: 'Super Kalooki FAQ',
+      name: t('s1e630606'),
       description: metadata.description as string,
       path: '/faq/',
     }),
@@ -40,19 +46,19 @@ export default async function FaqPage() {
       >
         <header className="border-b border-black/[0.08] pb-7 mb-8">
           <span className="text-[0.75rem] font-medium tracking-[0.18em] uppercase text-gold-deep mb-2 block">
-            Help Centre
+            {t('s869a36ef')}
           </span>
           <h1 className="font-display text-[clamp(1.75rem,4vw,2.625rem)] font-normal text-text-dark m-0">
-            Frequently Asked Questions
+            {t('sd790b402')}
           </h1>
           <p className="text-text-mid mt-4 mb-0 leading-relaxed">
             Short answers about Jamaican Kalooki (Contract Rummy) and Super Kalooki. For the full ruleset see{' '}
             <Link className="text-green-link font-semibold hover:text-gold-deep underline-offset-2 hover:underline" href="/rules/">
-              Jamaican Kalooki Rules
+              {t('s7767cd96')}
             </Link>{' '}
             or{' '}
             <Link className="text-green-link font-semibold hover:text-gold-deep underline-offset-2 hover:underline" href="/jamaican-kalooki/">
-              What is Jamaican Kalooki?
+              {t('sb174b56d')}
             </Link>
             .
           </p>
@@ -74,7 +80,7 @@ export default async function FaqPage() {
           ))}
         </div>
         <div className="mt-7 p-[1.125rem_1.25rem] bg-black/[0.03] border border-black/[0.07] rounded-[3px] text-center">
-          <p className="text-[0.9375rem] text-text-muted mb-1">Still have questions?</p>
+          <p className="text-[0.9375rem] text-text-muted mb-1">{t('sc0780dac')}</p>
           <a
             className="font-semibold text-green-link hover:text-gold-deep underline-offset-2 hover:underline min-h-11 inline-flex items-center"
             href="mailto:superkalookigame@gmail.com"

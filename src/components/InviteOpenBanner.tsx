@@ -1,5 +1,6 @@
 'use client'
 
+import {useTranslations} from 'next-intl'
 import {OpenInAppButton} from '@/components/OpenInAppButton'
 import {useClientPlatform} from '@/hooks/useClientPlatform'
 
@@ -14,6 +15,7 @@ type Props = {
  * Preserves join/seats on the open URL — does not rewrite or strip invite params.
  */
 export function InviteOpenBanner({join, seats}: Props) {
+  const t = useTranslations()
   const platform = useClientPlatform()
 
   if (!join) return null
@@ -21,17 +23,17 @@ export function InviteOpenBanner({join, seats}: Props) {
 
   return (
     <section
-      aria-label="Open invite in Super Kalooki"
+      aria-label={t('s89947f85')}
       className="border-b border-gold/25 bg-felt-deep px-5 py-5 sm:px-8 lg:px-12"
     >
       <div className="mx-auto flex max-w-3xl flex-col items-stretch gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
           <p className="m-0 text-[0.75rem] font-medium uppercase tracking-[0.16em] text-gold/80">
-            Table invite
+            {t('sccaadd20')}
           </p>
-          <p className="m-0 mt-1 font-display text-lg text-ivory">Join this table in Super Kalooki</p>
+          <p className="m-0 mt-1 font-display text-lg text-ivory">{t('sbab79e12')}</p>
           <p className="m-0 mt-1 text-sm leading-relaxed text-ivory/55">
-            Open the app to take your seat. If you still need the app, download below — this invite link keeps working.
+            {t('saed45468')}
           </p>
         </div>
         <OpenInAppButton
@@ -39,7 +41,7 @@ export function InviteOpenBanner({join, seats}: Props) {
           emphasize
           query={{join, seats}}
         >
-          Open in Super Kalooki
+          {t('s2929606b')}
         </OpenInAppButton>
       </div>
     </section>

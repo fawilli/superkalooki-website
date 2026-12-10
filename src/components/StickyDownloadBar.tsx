@@ -1,5 +1,6 @@
 'use client'
 
+import {useTranslations} from 'next-intl'
 import {AndroidMark} from '@/components/AndroidMark'
 import {OpenInAppButton} from '@/components/OpenInAppButton'
 import {ANDROID_DOWNLOAD_PUBLIC} from '@/lib/android'
@@ -15,6 +16,7 @@ import {useEffect, useState} from 'react'
  * Android install-confirmed: Open is gold; acquire stays available as outline.
  */
 export function StickyDownloadBar() {
+  const t = useTranslations()
   const [visible, setVisible] = useState(false)
   const platform = useClientPlatform()
   const installState = useRelatedAppInstalled()
@@ -53,24 +55,24 @@ export function StickyDownloadBar() {
             }
             emphasize={installed}
           >
-            Open
+            {t('scf9b7706')}
           </OpenInAppButton>
         ) : null}
 
         {platform === 'android' && ANDROID_DOWNLOAD_PUBLIC ? (
           <Link
-            aria-label="Download Super Kalooki for Android"
+            aria-label={t('s85c2bda4')}
             className={`sk-btn sk-btn--lg min-w-0 flex-1 ${
               installed ? 'sk-btn--outline' : 'sk-btn--gold'
             }`}
             href="/android/"
           >
             <AndroidMark className="size-5 shrink-0" />
-            Android
+            {t('s1928f95c')}
           </Link>
         ) : (
           <a
-            aria-label="Download Super Kalooki on the App Store"
+            aria-label={t('sb4769f22')}
             className={`sk-btn sk-btn--lg min-w-0 flex-1 ${
               installed ? 'sk-btn--outline' : 'sk-btn--gold'
             }`}
@@ -81,7 +83,7 @@ export function StickyDownloadBar() {
             target="_blank"
           >
             <AppleMark />
-            App Store
+            {t('sc3e07342')}
           </a>
         )}
       </div>

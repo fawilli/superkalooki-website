@@ -1,5 +1,6 @@
 'use client'
 
+import {useTranslations} from 'next-intl'
 import {AndroidApkDownload} from '@/components/AndroidApkDownload'
 import {OpenInAppButton} from '@/components/OpenInAppButton'
 import {ANDROID_DOWNLOAD_PUBLIC} from '@/lib/android'
@@ -23,6 +24,7 @@ export function StoreBadges({
   showAndroid = true,
   showOpenInApp = true,
 }: Props) {
+  const t = useTranslations()
   const platform = useClientPlatform()
   const installState = useRelatedAppInstalled()
   const mobile = platform === 'ios' || platform === 'android'
@@ -35,7 +37,7 @@ export function StoreBadges({
         <div className={`flex w-full flex-col gap-2 ${align}`}>
           <OpenInAppButton emphasize={installed} />
           {installed ? (
-            <p className="m-0 text-[0.8rem] text-ivory/45">Continue in the app — download stays available below.</p>
+            <p className="m-0 text-[0.8rem] text-ivory/45">{t('s47b0a17b')}</p>
           ) : null}
         </div>
       ) : null}
@@ -45,7 +47,7 @@ export function StoreBadges({
         className={`flex flex-col gap-5 ${align} ${installed ? 'opacity-90' : ''}`}
       >
         <a
-          aria-label="Download Super Kalooki on the App Store"
+          aria-label={t('sb4769f22')}
           className="inline-block min-h-11 no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
           data-cta="app-store"
           data-cta-campaign={campaign}
@@ -55,7 +57,7 @@ export function StoreBadges({
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            alt="Download on the App Store"
+            alt={t('sa9096aaa')}
             height={44}
             src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
             style={{height: 44, width: 'auto', display: 'block'}}

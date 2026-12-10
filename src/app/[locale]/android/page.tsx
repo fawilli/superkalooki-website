@@ -1,4 +1,7 @@
+import {useTranslations} from 'next-intl'
 import {alternatesFor} from '@/i18n/seo'
+import enMessages from '@/../messages/en.json'
+import {getTranslations} from 'next-intl/server'
 import {AndroidApkDownload} from '@/components/AndroidApkDownload'
 import {JsonLd} from '@/components/JsonLd'
 import {SiteFooter} from '@/components/SiteFooter'
@@ -9,27 +12,31 @@ import {graphJsonLd, organizationJsonLd, webPageJsonLd} from '@/lib/json-ld'
 import type {Metadata} from 'next'
 import {Link} from '@/i18n/navigation'
 
-const metadata: Metadata = {
-  title: 'Download Super Kalooki for Android',
+const metadataFor = (t: (key: string) => string): Metadata => ({
+  title: t('s85c2bda4'),
   description:
-    'Download Super Kalooki for Android. Tap download, open the file, then tap Install. Free Jamaican Contract Rummy — entertainment only.',
+    t('s5242568a'),
   openGraph: {
-    title: 'Download Super Kalooki for Android',
-    description: 'Free Super Kalooki for Android. Tap download, then Install.',
+    title: t('s85c2bda4'),
+    description: t('s4a015060'),
     url: '/android/',
   },
-}
+})
+
+const metadata = metadataFor((key) => enMessages[key as keyof typeof enMessages] as string)
 
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params
-  return {...metadata, alternates: alternatesFor(locale, '/android/')}
+  const t = await getTranslations({locale})
+  return {...metadataFor(t), alternates: alternatesFor(locale, '/android/')}
 }
 
 export default function AndroidDownloadPage() {
+  const t = useTranslations()
   const jsonLd = graphJsonLd([
     organizationJsonLd(),
     webPageJsonLd({
-      name: 'Download Super Kalooki for Android',
+      name: t('s85c2bda4'),
       description: metadata.description as string,
       path: '/android/',
     }),
@@ -43,13 +50,13 @@ export default function AndroidDownloadPage() {
         <section className="px-5 pt-[calc(var(--sk-header-offset)+2rem)] pb-16 sm:px-8 lg:px-12">
           <div className="max-w-xl mx-auto">
             <p className="text-[0.75rem] font-medium tracking-[0.18em] uppercase text-gold/80 mb-3">
-              Android
+              {t('s1928f95c')}
             </p>
             <h1 className="font-display text-[clamp(1.85rem,4vw,2.75rem)] font-normal text-ivory m-0 mb-5 text-pretty">
-              Get Super Kalooki on your phone
+              {t('s73f8e818')}
             </h1>
             <p className="text-ivory/65 leading-relaxed text-lg mb-8">
-              Tap the button, then follow the three steps. Free to play — entertainment only.
+              {t('s988a117f')}
             </p>
 
             {ANDROID_DOWNLOAD_PUBLIC ? (
@@ -58,14 +65,14 @@ export default function AndroidDownloadPage() {
               </div>
             ) : (
               <p className="text-ivory/65 leading-relaxed text-lg mb-8">
-                The Android build is paused while we fix launch on device.
+                {t('s02f5edf4')}
               </p>
             )}
 
             <p className="text-ivory/55 text-sm m-0">
               On iPhone or iPad, use the{' '}
               <Link className="text-gold hover:text-gold-lt" href="/play/">
-                App Store download
+                {t('s43ec567c')}
               </Link>
               .
             </p>
@@ -74,10 +81,10 @@ export default function AndroidDownloadPage() {
 
         <section className="border-t border-white/6 bg-felt-deep py-16 px-5 text-center">
           <h2 className="font-display text-[clamp(1.5rem,3vw,2rem)] text-ivory m-0 mb-3">
-            Also on iOS
+            {t('sb454c7eb')}
           </h2>
           <p className="text-ivory/60 mb-8 max-w-lg mx-auto">
-            Super Kalooki is free on the App Store for iPhone and iPad.
+            {t('sb53c2f33')}
           </p>
           <StoreBadges campaign="website_cta" centered showAndroid={false} />
         </section>

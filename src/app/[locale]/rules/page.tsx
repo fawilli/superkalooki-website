@@ -1,4 +1,7 @@
+import {useTranslations} from 'next-intl'
 import {alternatesFor} from '@/i18n/seo'
+import enMessages from '@/../messages/en.json'
+import {getTranslations} from 'next-intl/server'
 import {AiSummary} from '@/components/AiSummary'
 import {JsonLd} from '@/components/JsonLd'
 import {SiteFooter} from '@/components/SiteFooter'
@@ -22,21 +25,24 @@ import {Link} from '@/i18n/navigation'
 import {readFileSync} from 'node:fs'
 import {join} from 'node:path'
 
-const metadata: Metadata = {
-  title: 'Jamaican Kalooki Rules — Contracts, Scoring & How to Play',
+const metadataFor = (t: (key: string) => string): Metadata => ({
+  title: t('s4983e7b4'),
   description:
-    'Official Jamaican Kalooki (Contract Rummy) rules for Super Kalooki: nine deals, contracts, sets and runs, jokers, calling, deadwood scoring. Not Kalooki 40 or 51.',
+    t('s51a9e4b8'),
   openGraph: {
-    title: 'Jamaican Kalooki Rules',
+    title: t('s7767cd96'),
     description:
-      'Canonical Jamaican Contract Rummy rules — contracts, melds, scoring, and penalties. Super Kalooki for iOS.',
+      t('s7dc194e7'),
     url: '/rules/',
   },
-}
+})
+
+const metadata = metadataFor((key) => enMessages[key as keyof typeof enMessages] as string)
 
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params
-  return {...metadata, alternates: alternatesFor(locale, '/rules/')}
+  const t = await getTranslations({locale})
+  return {...metadataFor(t), alternates: alternatesFor(locale, '/rules/')}
 }
 
 const howToPlaySteps = [
@@ -48,16 +54,17 @@ const howToPlaySteps = [
 ]
 
 export default function RulesPage() {
+  const t = useTranslations()
   const html = readFileSync(join(process.cwd(), 'src/content/rules.html'), 'utf8')
   const jsonLd = graphJsonLd([
     organizationJsonLd(),
     webPageJsonLd({
-      name: 'Jamaican Kalooki Rules',
+      name: t('s7767cd96'),
       description: metadata.description as string,
       path: '/rules/',
     }),
     howToJsonLd({
-      name: 'How to play Jamaican Kalooki',
+      name: t('sf5747d0f'),
       description: AI_SUMMARY,
       steps: howToPlaySteps,
     }),
@@ -74,10 +81,10 @@ export default function RulesPage() {
       >
         <header className="border-b border-black/[0.08] pb-7 mb-8">
           <span className="text-[0.75rem] font-medium tracking-[0.18em] uppercase text-gold-deep mb-2 block">
-            Official rules
+            {t('s685278f9')}
           </span>
           <h1 className="font-display text-[clamp(1.75rem,4vw,2.625rem)] font-normal leading-[1.15] text-text-dark text-pretty m-0">
-            Jamaican Kalooki Rules
+            {t('s7767cd96')}
           </h1>
         </header>
 
@@ -95,9 +102,9 @@ export default function RulesPage() {
           dangerouslySetInnerHTML={{__html: html}}
         />
 
-        <nav aria-label="Related guides" className="mt-12 pt-8 border-t border-black/[0.08]">
+        <nav aria-label={t('s90d6ba7b')} className="mt-12 pt-8 border-t border-black/[0.08]">
           <p className="text-[0.75rem] font-medium tracking-[0.16em] uppercase text-gold-deep mb-4 m-0">
-            Keep learning
+            {t('s32399f46')}
           </p>
           <ul className="grid gap-2 sm:grid-cols-2 list-none m-0 p-0">
             {GUIDE_LINKS.filter((l) => l.href !== '/rules/').map((link) => (
@@ -114,9 +121,9 @@ export default function RulesPage() {
         </nav>
 
         <div className="mt-10 rounded-tile bg-felt-mid px-5 py-8 text-center">
-          <p className="font-display text-[1.5rem] text-ivory m-0 mb-2">Play by these rules on your phone</p>
+          <p className="font-display text-[1.5rem] text-ivory m-0 mb-2">{t('sa00d5eb7')}</p>
           <p className="text-ivory/60 text-sm m-0 mb-5">
-            Super Kalooki — free Jamaican Contract Rummy. Entertainment only.
+            {t('s198554a4')}
           </p>
           <StoreBadges campaign="website_cta" centered />
         </div>

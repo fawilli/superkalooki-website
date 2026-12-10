@@ -1,3 +1,4 @@
+import {useTranslations} from 'next-intl'
 import {AiSummary} from '@/components/AiSummary'
 import {JsonLd} from '@/components/JsonLd'
 import {SiteFooter} from '@/components/SiteFooter'
@@ -30,6 +31,7 @@ export function GuideLayout({
   showStoreCta = true,
   storeCampaign = 'website_cta',
 }: Props) {
+  const t = useTranslations()
   return (
     <div className="min-h-screen bg-ivory text-text-dark">
       {jsonLd ? <JsonLd data={jsonLd} /> : null}
@@ -51,9 +53,9 @@ export function GuideLayout({
 
         <div className="prose prose-stone max-w-none guide-prose">{children}</div>
 
-        <nav aria-label="Jamaican Kalooki guides" className="mt-12 pt-8 border-t border-black/[0.08]">
+        <nav aria-label={t('sa5cd7635')} className="mt-12 pt-8 border-t border-black/[0.08]">
           <p className="text-[0.75rem] font-medium tracking-[0.16em] uppercase text-gold-deep mb-4 m-0">
-            Keep learning
+            {t('s32399f46')}
           </p>
           <ul className="grid gap-2 sm:grid-cols-2 list-none m-0 p-0">
             {GUIDE_LINKS.map((link) => {
@@ -79,9 +81,9 @@ export function GuideLayout({
 
         {showStoreCta ? (
           <div className="mt-10 rounded-tile bg-felt-mid px-5 py-8 text-center">
-            <p className="font-display text-[1.5rem] text-ivory m-0 mb-2">Play Super Kalooki free</p>
+            <p className="font-display text-[1.5rem] text-ivory m-0 mb-2">{t('s2889b6db')}</p>
             <p className="text-ivory/60 text-sm m-0 mb-5 max-w-md mx-auto">
-              Jamaican Contract Rummy on iOS and Android — solo vs bots or live with friends.
+              {t('s66318a18')}
             </p>
             <StoreBadges campaign={storeCampaign} centered />
           </div>
