@@ -96,7 +96,7 @@ export function SiteHeader() {
             >
               <InstagramIcon />
             </a>
-            <LanguageSwitcher className="hidden lg:block" />
+            <LanguageSwitcher />
             {ANDROID_DOWNLOAD_PUBLIC ? <AndroidLink className="hidden lg:inline-flex" /> : null}
             <AppStoreLink />
             <button
