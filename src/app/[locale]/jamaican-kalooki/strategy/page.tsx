@@ -1,4 +1,5 @@
 import {useTranslations} from 'next-intl'
+import {makeTr} from '@/i18n/tr'
 import {alternatesFor} from '@/i18n/seo'
 import enMessages from '@/../messages/en.json'
 import {getTranslations} from 'next-intl/server'
@@ -24,11 +25,13 @@ const metadata = metadataFor((key) => enMessages[key as keyof typeof enMessages]
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params
   const t = await getTranslations({locale})
+  const L = makeTr(t)
   return {...metadataFor(t), alternates: alternatesFor(locale, '/jamaican-kalooki/strategy/')}
 }
 
 export default function StrategyPage() {
   const t = useTranslations()
+  const L = makeTr(t)
   const jsonLd = graphJsonLd([
     organizationJsonLd(),
     webPageJsonLd({
@@ -43,7 +46,7 @@ export default function StrategyPage() {
       currentPath="/jamaican-kalooki/strategy/"
       eyebrow="Strategy"
       jsonLd={jsonLd}
-      summary={`${AI_SUMMARY} Strong play means meeting each deal’s contract, shedding high deadwood, and treating jokers as both power and risk.`}
+      summary={`${L(AI_SUMMARY)} Strong play means meeting each deal’s contract, shedding high deadwood, and treating jokers as both power and risk.`}
       title={t('s0a06a4cf')}
     >
       <p>

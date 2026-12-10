@@ -1,4 +1,5 @@
 import {useTranslations} from 'next-intl'
+import {makeTr} from '@/i18n/tr'
 import {alternatesFor} from '@/i18n/seo'
 import enMessages from '@/../messages/en.json'
 import {getTranslations} from 'next-intl/server'
@@ -18,27 +19,31 @@ import {
 import type {Metadata} from 'next'
 import {Link} from '@/i18n/navigation'
 
-const metadataFor = (t: (key: string) => string): Metadata => ({
+const metadataFor = (t: Parameters<typeof makeTr>[0]): Metadata => {
+  const L = makeTr(t)
+  return {
   title: t('sa036912e'),
   description:
     t('s5eb467c3'),
   openGraph: {
     title: t('s7a2d18e3'),
-    description: NOT_KALOOKI_40_51,
+    description: L(NOT_KALOOKI_40_51),
     url: '/jamaican-kalooki/vs-other-variants/',
   },
-})
+}}
 
-const metadata = metadataFor((key) => enMessages[key as keyof typeof enMessages] as string)
+const metadata = metadataFor(Object.assign((key: string) => enMessages[key as keyof typeof enMessages] as string, {has: () => false}))
 
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params
   const t = await getTranslations({locale})
+  const L = makeTr(t)
   return {...metadataFor(t), alternates: alternatesFor(locale, '/jamaican-kalooki/vs-other-variants/')}
 }
 
 export default function VsOtherVariantsPage() {
   const t = useTranslations()
+  const L = makeTr(t)
   const jsonLd = graphJsonLd([
     organizationJsonLd(),
     webPageJsonLd({
@@ -46,7 +51,7 @@ export default function VsOtherVariantsPage() {
       description: metadata.description as string,
       path: '/jamaican-kalooki/vs-other-variants/',
     }),
-    faqPageJsonLd(DIFFERENTIATION_FAQS),
+    faqPageJsonLd(L(DIFFERENTIATION_FAQS)),
   ])
 
   return (
@@ -54,7 +59,7 @@ export default function VsOtherVariantsPage() {
       currentPath="/jamaican-kalooki/vs-other-variants/"
       eyebrow="Compare"
       jsonLd={jsonLd}
-      summary={AI_SUMMARY}
+      summary={L(AI_SUMMARY)}
       title={t('sa036912e')}
     >
       <p>
@@ -73,7 +78,7 @@ export default function VsOtherVariantsPage() {
             </tr>
           </thead>
           <tbody>
-            {COMPARISON_ROWS.map((row) => (
+            {L(COMPARISON_ROWS).map((row) => (
               <tr key={row.aspect}>
                 <td>
                   <strong>{row.aspect}</strong>
@@ -88,10 +93,10 @@ export default function VsOtherVariantsPage() {
       </div>
 
       <h2>{t('sf6973d67')}</h2>
-      <p>{DIFFERENTIATION_FAQS[2].answer}</p>
+      <p>{L(DIFFERENTIATION_FAQS)[2].answer}</p>
 
       <h2>What about Kalooki 40 and 51?</h2>
-      <p>{DIFFERENTIATION_FAQS[3].answer}</p>
+      <p>{L(DIFFERENTIATION_FAQS)[3].answer}</p>
 
       <p>
         Want the full contract list and penalties? See the <Link href="/rules/">{t('s54a982b4')}</Link>. For

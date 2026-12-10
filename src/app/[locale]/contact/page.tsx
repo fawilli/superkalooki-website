@@ -1,4 +1,5 @@
 import {useTranslations} from 'next-intl'
+import {makeTr} from '@/i18n/tr'
 import {alternatesFor} from '@/i18n/seo'
 import enMessages from '@/../messages/en.json'
 import {getTranslations} from 'next-intl/server'
@@ -17,6 +18,7 @@ const metadata = metadataFor((key) => enMessages[key as keyof typeof enMessages]
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params
   const t = await getTranslations({locale})
+  const L = makeTr(t)
   return {...metadataFor(t), alternates: alternatesFor(locale, '/contact/')}
 }
 
@@ -28,6 +30,7 @@ const contacts = [
 
 export default function ContactPage() {
   const t = useTranslations()
+  const L = makeTr(t)
   return (
     <div className="min-h-screen bg-ivory">
       <SiteHeader />
@@ -47,7 +50,7 @@ export default function ContactPage() {
           {t('sa8313afa')}
         </p>
         <ul className="list-none m-0 p-0 flex flex-col gap-3 mt-8">
-          {contacts.map((c) => (
+          {L(contacts).map((c) => (
             <li key={c.email}>
               <a
                 className="inline-flex min-h-11 items-center text-green-link font-semibold hover:text-gold-deep underline-offset-2 hover:underline"

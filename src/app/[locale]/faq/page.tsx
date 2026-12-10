@@ -1,4 +1,5 @@
 import {getTranslations} from 'next-intl/server'
+import {makeTr} from '@/i18n/tr'
 import {alternatesFor} from '@/i18n/seo'
 import enMessages from '@/../messages/en.json'
 import {JsonLd} from '@/components/JsonLd'
@@ -20,12 +21,14 @@ const metadata = metadataFor((key) => enMessages[key as keyof typeof enMessages]
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params
   const t = await getTranslations({locale})
+  const L = makeTr(t)
   return {...metadataFor(t), alternates: alternatesFor(locale, '/faq/')}
 }
 
 export default async function FaqPage() {
   const t = await getTranslations()
-  const items = await getFaqItems()
+  const L = makeTr(t)
+  const items = L(await getFaqItems())
   const jsonLd = graphJsonLd([
     organizationJsonLd(),
     webPageJsonLd({
@@ -38,7 +41,7 @@ export default async function FaqPage() {
 
   return (
     <div className="min-h-screen bg-ivory">
-      <JsonLd data={jsonLd} />
+      <JsonLd data={L(jsonLd)} />
       <SiteHeader />
       <main
         className="sk-below-header mx-auto max-w-[860px] px-[1.125rem] pb-12 sm:px-6 lg:px-8"

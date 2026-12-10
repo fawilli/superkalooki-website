@@ -1,4 +1,5 @@
 import {getTranslations} from 'next-intl/server'
+import {makeTr} from '@/i18n/tr'
 import {alternatesFor} from '@/i18n/seo'
 import enMessages from '../../../messages/en.json'
 import {ContractMeldCards, HeroCardFan} from '@/components/HeroCards'
@@ -58,6 +59,7 @@ const metadata = metadataFor((key) => enMessages[key as keyof typeof enMessages]
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params
   const t = await getTranslations({locale})
+  const L = makeTr(t)
   return {...metadataFor(t), alternates: alternatesFor(locale, '/')}
 }
 
@@ -85,12 +87,13 @@ const jsonLd = graphJsonLd([
 
 export default async function HomePage() {
   const t = await getTranslations()
-  const articles = await getArticles()
+  const L = makeTr(t)
+  const articles = L(await getArticles())
   const latest = articles.slice(0, 3)
 
   return (
     <div className="min-h-screen bg-felt text-ivory">
-      <JsonLd data={jsonLd} />
+      <JsonLd data={L(jsonLd)} />
       <SiteHeader />
       <main id="main-content">
         {/* Hero: brand + copy + real card fan (product vernacular) */}

@@ -1,4 +1,5 @@
 import {useTranslations} from 'next-intl'
+import {makeTr} from '@/i18n/tr'
 import {alternatesFor} from '@/i18n/seo'
 import enMessages from '@/../messages/en.json'
 import {getTranslations} from 'next-intl/server'
@@ -19,27 +20,31 @@ import {
 import type {Metadata} from 'next'
 import {Link} from '@/i18n/navigation'
 
-const metadataFor = (t: (key: string) => string): Metadata => ({
+const metadataFor = (t: Parameters<typeof makeTr>[0]): Metadata => {
+  const L = makeTr(t)
+  return {
   title: t('s8935de55'),
   description:
     t('sd96394ab'),
   openGraph: {
     title: t('s9d1bb23e'),
-    description: CANONICAL_DEFINITION,
+    description: L(CANONICAL_DEFINITION),
     url: '/jamaican-kalooki/',
   },
-})
+}}
 
-const metadata = metadataFor((key) => enMessages[key as keyof typeof enMessages] as string)
+const metadata = metadataFor(Object.assign((key: string) => enMessages[key as keyof typeof enMessages] as string, {has: () => false}))
 
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params
   const t = await getTranslations({locale})
+  const L = makeTr(t)
   return {...metadataFor(t), alternates: alternatesFor(locale, '/jamaican-kalooki/')}
 }
 
 export default function JamaicanKalookiHubPage() {
   const t = useTranslations()
+  const L = makeTr(t)
   const jsonLd = graphJsonLd([
     organizationJsonLd(),
     webPageJsonLd({
@@ -47,7 +52,7 @@ export default function JamaicanKalookiHubPage() {
       description: metadata.description as string,
       path: '/jamaican-kalooki/',
     }),
-    faqPageJsonLd(DIFFERENTIATION_FAQS),
+    faqPageJsonLd(L(DIFFERENTIATION_FAQS)),
   ])
 
   return (
@@ -55,11 +60,11 @@ export default function JamaicanKalookiHubPage() {
       currentPath="/jamaican-kalooki/"
       eyebrow="Jamaican Kalooki"
       jsonLd={jsonLd}
-      summary={AI_SUMMARY}
+      summary={L(AI_SUMMARY)}
       title={t('sb174b56d')}
     >
-      <p>{CANONICAL_DEFINITION}</p>
-      <p>{NOT_KALOOKI_40_51}</p>
+      <p>{L(CANONICAL_DEFINITION)}</p>
+      <p>{L(NOT_KALOOKI_40_51)}</p>
 
       <h2>{t('sa41054ea')}</h2>
       <p>
@@ -79,7 +84,7 @@ export default function JamaicanKalookiHubPage() {
 
       <h2>{t('sbe47b281')}</h2>
       <dl>
-        {DEFINED_TERMS.map((item) => (
+        {L(DEFINED_TERMS).map((item) => (
           <div key={item.term} className="mb-4">
             <dt className="font-semibold text-text-dark m-0">{item.term}</dt>
             <dd className="m-0 mt-1 text-text-mid">{item.definition}</dd>
@@ -88,7 +93,7 @@ export default function JamaicanKalookiHubPage() {
       </dl>
 
       <h2>{t('sf07ac22a')}</h2>
-      {DIFFERENTIATION_FAQS.map((faq) => (
+      {L(DIFFERENTIATION_FAQS).map((faq) => (
         <div key={faq.question} className="mb-5">
           <h3 className="!text-base !font-semibold !border-0 !pb-0">{faq.question}</h3>
           <p>{faq.answer}</p>

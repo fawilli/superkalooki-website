@@ -1,4 +1,5 @@
 import {useTranslations} from 'next-intl'
+import {makeTr} from '@/i18n/tr'
 import {alternatesFor} from '@/i18n/seo'
 import enMessages from '@/../messages/en.json'
 import {getTranslations} from 'next-intl/server'
@@ -32,11 +33,13 @@ const metadata = metadataFor((key) => enMessages[key as keyof typeof enMessages]
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params
   const t = await getTranslations({locale})
+  const L = makeTr(t)
   return {...metadataFor(t), alternates: alternatesFor(locale, '/jamaican-kalooki/tacking/')}
 }
 
 export default function TackingPage() {
   const t = useTranslations()
+  const L = makeTr(t)
   const jsonLd = graphJsonLd([
     organizationJsonLd(),
     webPageJsonLd({
@@ -44,7 +47,7 @@ export default function TackingPage() {
       description: DESCRIPTION,
       path: '/jamaican-kalooki/tacking/',
     }),
-    faqPageJsonLd(TACKING_FAQS),
+    faqPageJsonLd(L(TACKING_FAQS)),
   ])
 
   return (
@@ -53,7 +56,7 @@ export default function TackingPage() {
       eyebrow="Call and tack"
       jsonLd={jsonLd}
       storeCampaign="website_guide_tacking"
-      summary={`${AI_SUMMARY} After you lay your contract, Super Kalooki lets you tack legal cards onto table melds when the action is offered. Calling is a different move — it happens before you are down.`}
+      summary={`${L(AI_SUMMARY)} After you lay your contract, Super Kalooki lets you tack legal cards onto table melds when the action is offered. Calling is a different move — it happens before you are down.`}
       title={TITLE}
     >
       <p>
@@ -97,7 +100,7 @@ export default function TackingPage() {
       </p>
 
       <h2>{t('sf07ac22a')}</h2>
-      {TACKING_FAQS.map((faq) => (
+      {L(TACKING_FAQS).map((faq) => (
         <div key={faq.question} className="mb-5">
           <h3 className="!text-base !font-semibold !border-0 !pb-0">{faq.question}</h3>
           <p>{faq.answer}</p>

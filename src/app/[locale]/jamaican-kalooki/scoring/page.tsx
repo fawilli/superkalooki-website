@@ -1,4 +1,5 @@
 import {useTranslations} from 'next-intl'
+import {makeTr} from '@/i18n/tr'
 import {alternatesFor} from '@/i18n/seo'
 import enMessages from '@/../messages/en.json'
 import {getTranslations} from 'next-intl/server'
@@ -29,11 +30,13 @@ const metadata = metadataFor((key) => enMessages[key as keyof typeof enMessages]
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params
   const t = await getTranslations({locale})
+  const L = makeTr(t)
   return {...metadataFor(t), alternates: alternatesFor(locale, '/jamaican-kalooki/scoring/')}
 }
 
 export default function ScoringPage() {
   const t = useTranslations()
+  const L = makeTr(t)
   const jsonLd = graphJsonLd([
     organizationJsonLd(),
     webPageJsonLd({
@@ -59,7 +62,7 @@ export default function ScoringPage() {
       currentPath="/jamaican-kalooki/scoring/"
       eyebrow="Scoring"
       jsonLd={jsonLd}
-      summary={`${AI_SUMMARY} Scoring is based on deadwood left in hand when someone goes out; lowest total after nine deals wins.`}
+      summary={`${L(AI_SUMMARY)} Scoring is based on deadwood left in hand when someone goes out; lowest total after nine deals wins.`}
       title={t('sab12eaab')}
     >
       <p>

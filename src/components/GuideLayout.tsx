@@ -1,4 +1,5 @@
 import {useTranslations} from 'next-intl'
+import {makeTr} from '@/i18n/tr'
 import {AiSummary} from '@/components/AiSummary'
 import {JsonLd} from '@/components/JsonLd'
 import {SiteFooter} from '@/components/SiteFooter'
@@ -32,9 +33,10 @@ export function GuideLayout({
   storeCampaign = 'website_cta',
 }: Props) {
   const t = useTranslations()
+  const L = makeTr(t)
   return (
     <div className="min-h-screen bg-ivory text-text-dark">
-      {jsonLd ? <JsonLd data={jsonLd} /> : null}
+      {jsonLd ? <JsonLd data={L(jsonLd)} /> : null}
       <SiteHeader />
       <main
         className="sk-below-header mx-auto max-w-[860px] px-[1.125rem] pb-14 sm:px-6 lg:px-8 lg:pb-18"
@@ -58,7 +60,7 @@ export function GuideLayout({
             {t('s32399f46')}
           </p>
           <ul className="grid gap-2 sm:grid-cols-2 list-none m-0 p-0">
-            {GUIDE_LINKS.map((link) => {
+            {L(GUIDE_LINKS).map((link) => {
               const active = currentPath === link.href
               return (
                 <li key={link.href}>
