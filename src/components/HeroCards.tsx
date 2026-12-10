@@ -1,3 +1,4 @@
+import {useTranslations} from 'next-intl'
 import Image from 'next/image'
 
 type FanCard = {
@@ -66,10 +67,11 @@ const CONTRACT_RUN = [
 
 /** Compact contract melds (set of 3 + run of 4) using real card art. */
 export function ContractMeldCards({className = ''}: {className?: string}) {
+  const t = useTranslations()
   return (
     <div className={`flex flex-col gap-5 ${className}`}>
-      <MeldRow label="Set of 3" cards={CONTRACT_SET} />
-      <MeldRow label="Run of 4" cards={CONTRACT_RUN} />
+      <MeldRow label={t('sc3cb3f37')} cards={CONTRACT_SET} />
+      <MeldRow label={t('sa274c087')} cards={CONTRACT_RUN} />
     </div>
   )
 }

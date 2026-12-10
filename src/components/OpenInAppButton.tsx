@@ -1,5 +1,6 @@
 'use client'
 
+import {useTranslations} from 'next-intl'
 import {
   androidIntentOpenUrl,
   appLinkQueryFromSearchParams,
@@ -26,6 +27,7 @@ function OpenInAppButtonInner({
   className = '',
   children = 'Open in Super Kalooki',
 }: Props) {
+  const t = useTranslations()
   const platform = useClientPlatform()
   const installState = useRelatedAppInstalled()
   const searchParams = useSearchParams()
@@ -61,7 +63,7 @@ function OpenInAppButtonInner({
 
   return (
     <a
-      aria-label="Open Super Kalooki in the app"
+      aria-label={t('s714440da')}
       className={classes}
       data-cta="open-in-app"
       data-cta-platform={platform}

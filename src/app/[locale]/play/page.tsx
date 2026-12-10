@@ -1,4 +1,6 @@
+import {getTranslations} from 'next-intl/server'
 import {alternatesFor} from '@/i18n/seo'
+import enMessages from '@/../messages/en.json'
 import {PhoneFrame} from '@/components/PhoneFrame'
 import {InviteOpenBanner} from '@/components/InviteOpenBanner'
 import {SiteFooter} from '@/components/SiteFooter'
@@ -17,34 +19,38 @@ import {
 import type {Metadata} from 'next'
 import {Link} from '@/i18n/navigation'
 
-const metadata: Metadata = {
-  title: 'Play Jamaican Kalooki Online — Free iOS & Android App',
+const metadataFor = (t: (key: string) => string): Metadata => ({
+  title: t('s97b44d23'),
   description:
-    'Play Jamaican Kalooki (Contract Rummy) online with Super Kalooki. Solo vs bots or live private tables for 4–6 friends. Free on the App Store and for Android — entertainment only.',
+    t('s605c7264'),
   openGraph: {
-    title: 'Play Jamaican Kalooki Online',
+    title: t('s0cbf7823'),
     description:
-      'Free Super Kalooki app — Jamaican Contract Rummy with nine deals, solo bots, and live tables.',
+      t('s79719823'),
     url: '/play/',
     images: [
       {
         url: '/marketing/sk18-lobby.jpg',
         width: 1920,
         height: 883,
-        alt: 'Super Kalooki lobby with Solo and Host side by side',
+        alt: t('s8491e3fb'),
       },
     ],
   },
-}
+})
+
+const metadata = metadataFor((key) => enMessages[key as keyof typeof enMessages] as string)
 
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params
-  return {...metadata, alternates: alternatesFor(locale, '/play/')}
+  const t = await getTranslations({locale})
+  return {...metadataFor(t), alternates: alternatesFor(locale, '/play/')}
 }
 
 type PlaySearchParams = Promise<{join?: string; seats?: string; resumeSolo?: string}>
 
 export default async function PlayPage({searchParams}: {searchParams: PlaySearchParams}) {
+  const t = await getTranslations()
   const params = await searchParams
   const join = typeof params.join === 'string' ? params.join : undefined
   const seats = typeof params.seats === 'string' ? params.seats : undefined
@@ -53,7 +59,7 @@ export default async function PlayPage({searchParams}: {searchParams: PlaySearch
     organizationJsonLd(),
     mobileApplicationJsonLd(),
     webPageJsonLd({
-      name: 'Play Jamaican Kalooki Online',
+      name: t('s0cbf7823'),
       description: metadata.description as string,
       path: '/play/',
     }),
@@ -75,14 +81,13 @@ export default async function PlayPage({searchParams}: {searchParams: PlaySearch
         >
           <div className="max-w-3xl mx-auto text-center">
             <p className="text-[0.75rem] font-medium tracking-[0.18em] uppercase text-gold/80 mb-3">
-              Play online
+              {t('s53a5cdf0')}
             </p>
             <h1 className="font-display text-[clamp(1.85rem,4vw,2.75rem)] font-normal text-ivory m-0 mb-5 text-pretty">
-              Play Jamaican Kalooki online — free on iOS and Android
+              {t('s78914b1b')}
             </h1>
             <p className="text-ivory/65 leading-relaxed text-lg max-w-2xl mx-auto mb-8">
-              Super Kalooki is the digital Jamaican Contract Rummy table: nine deals, changing contracts, solo vs bots or a
-              private live game with 4–6 friends.
+              {t('s71532d0c')}
             </p>
             <StoreBadges campaign="website_play" centered showAndroid={false} />
           </div>
@@ -92,7 +97,7 @@ export default async function PlayPage({searchParams}: {searchParams: PlaySearch
           <AiSummary tone="dark">{AI_SUMMARY}</AiSummary>
 
           <h2 className="font-display text-[clamp(1.4rem,3vw,1.85rem)] text-ivory mb-3">
-            How do I play Jamaican Kalooki online?
+            {t('sed5d4a1d')}
           </h2>
           <p className="text-ivory/60 leading-relaxed mb-10">
             Download Super Kalooki on the App Store, then play Solo vs AI or host a live private table for 4–6 friends.
@@ -110,12 +115,12 @@ export default async function PlayPage({searchParams}: {searchParams: PlaySearch
 
           <div className="grid sm:grid-cols-2 gap-10 items-center mb-14">
             <PhoneFrame
-              alt="Super Kalooki lobby: play Solo against bots or host a table for friends"
+              alt={t('sbf0bab1e')}
               src="/marketing/sk18-lobby.jpg"
             />
             <div>
               <h2 className="font-display text-[clamp(1.4rem,3vw,1.85rem)] text-ivory mb-3">
-                How do I download Super Kalooki on iPhone?
+                {t('sb2b37702')}
               </h2>
               <p className="text-ivory/60 leading-relaxed mb-4">
                 Open the Super Kalooki App Store listing and tap Get. The app is free on iPhone and iPad. Entertainment
@@ -133,12 +138,12 @@ export default async function PlayPage({searchParams}: {searchParams: PlaySearch
                     tacking
                   </Link>
                 </li>
-                <li>Free to download — entertainment only</li>
+                <li>{t('s9b8f9e68')}</li>
               </ul>
             </div>
           </div>
 
-          <h2 className="font-display text-[clamp(1.4rem,3vw,1.85rem)] text-ivory mb-4">Common questions</h2>
+          <h2 className="font-display text-[clamp(1.4rem,3vw,1.85rem)] text-ivory mb-4">{t('sf07ac22a')}</h2>
           {PLAY_FAQS.map((faq) => (
             <div key={faq.question} className="mb-5">
               <h3 className="font-display text-base font-semibold text-ivory m-0 mb-2">{faq.question}</h3>
@@ -146,9 +151,9 @@ export default async function PlayPage({searchParams}: {searchParams: PlaySearch
             </div>
           ))}
 
-          <nav aria-label="Learn Jamaican Kalooki" className="border-t border-white/10 pt-10">
+          <nav aria-label={t('scf62a6ec')} className="border-t border-white/10 pt-10">
             <p className="text-[0.75rem] font-medium tracking-[0.16em] uppercase text-gold/80 mb-4 m-0">
-              New to the rules?
+              {t('s341e058b')}
             </p>
             <ul className="grid gap-2 sm:grid-cols-2 list-none m-0 p-0">
               {GUIDE_LINKS.filter((l) => l.href !== '/play/').map((link) => (
@@ -167,11 +172,10 @@ export default async function PlayPage({searchParams}: {searchParams: PlaySearch
 
         <section className="border-t border-white/6 bg-felt-deep py-16 px-5 text-center">
           <h2 className="font-display text-[clamp(1.5rem,3vw,2rem)] text-ivory m-0 mb-3">
-            Download Super Kalooki free
+            {t('s8e9b692e')}
           </h2>
           <p className="text-ivory/60 mb-8 max-w-lg mx-auto">
-            Jamaican Contract Rummy for iPhone and iPad. Download on the App Store. Entertainment only — no real money,
-            gambling, or prizes.
+            {t('s109b6835')}
           </p>
           <StoreBadges campaign="website_play" centered showAndroid={false} />
         </section>

@@ -1,4 +1,6 @@
+import {getTranslations} from 'next-intl/server'
 import {alternatesFor} from '@/i18n/seo'
+import enMessages from '../../../messages/en.json'
 import {ContractMeldCards, HeroCardFan} from '@/components/HeroCards'
 import {JsonLd} from '@/components/JsonLd'
 import {PhoneFrame} from '@/components/PhoneFrame'
@@ -13,24 +15,24 @@ import Image from 'next/image'
 import {Link} from '@/i18n/navigation'
 import type {Metadata} from 'next'
 
-const metadata: Metadata = {
-  title: 'Super Kalooki — Play Jamaican Kalooki & Contract Rummy Online',
+const metadataFor = (t: (key: string) => string): Metadata => ({
+  title: t('s59918c42'),
   description:
-    'Download Super Kalooki, the free Jamaican Contract Rummy app for iOS and Android. Play Kalooki solo vs bots or live online with 4–6 friends. Nine deals, changing contracts, lowest score wins.',
+    t('s35a737a8'),
   keywords: [
     'Kalooki',
     'Kalooki app',
-    'Jamaican Kalooki',
-    'Contract Rummy',
+    t('s8471d5e0'),
+    t('s7fcafbd9'),
     'play Kalooki online',
-    'Kalooki rules',
+    t('sc9905f8f'),
     'multiplayer card game',
     'rummy app',
   ],
   openGraph: {
-    title: 'Super Kalooki — Jamaican Contract Rummy for Mobile',
+    title: t('s0e621acb'),
     description:
-      'Authentic Kalooki on your phone: nine scored deals, changing contracts, solo vs bots or live tables for 4–6 players. Free on iOS and Android.',
+      t('s9d271c38'),
     url: '/',
     type: 'website',
     images: [
@@ -38,22 +40,25 @@ const metadata: Metadata = {
         url: '/marketing/sk18-table.jpg',
         width: 1920,
         height: 883,
-        alt: 'Super Kalooki table — your hand, the draw and discard piles, and melds on the table',
+        alt: t('s6e796c3c'),
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Super Kalooki — Play Kalooki & Contract Rummy',
+    title: t('s7f772b7e'),
     description:
-      'Free Jamaican Kalooki app. Solo vs bots or live online with friends. Nine deals. Lowest score wins.',
+      t('s5d2a06f8'),
     images: ['/marketing/sk18-table.jpg'],
   },
-}
+})
+
+const metadata = metadataFor((key) => enMessages[key as keyof typeof enMessages] as string)
 
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params
-  return {...metadata, alternates: alternatesFor(locale, '/')}
+  const t = await getTranslations({locale})
+  return {...metadataFor(t), alternates: alternatesFor(locale, '/')}
 }
 
 const jsonLd = graphJsonLd([
@@ -79,6 +84,7 @@ const jsonLd = graphJsonLd([
 ])
 
 export default async function HomePage() {
+  const t = await getTranslations()
   const articles = await getArticles()
   const latest = articles.slice(0, 3)
 
@@ -117,21 +123,21 @@ export default async function HomePage() {
                   width={56}
                 />
                 <p className="font-display text-[clamp(1.85rem,4vw,2.75rem)] text-ivory m-0 tracking-tight text-pretty">
-                  Super Kalooki
+                  {t('s2965153e')}
                 </p>
               </div>
               <h1
                 className="font-display text-[clamp(1.55rem,3.5vw,2.5rem)] font-normal leading-[1.15] text-ivory/95 mb-4 max-w-[24ch] text-pretty"
                 id="hero-heading"
               >
-                Play Jamaican Kalooki — Contract Rummy on mobile
+                {t('sef5d2519')}
               </h1>
               <p className="text-base sm:text-lg text-ivory/70 mb-8 leading-relaxed max-w-[42ch]">
-                Nine deals. Changing contracts. Lowest score wins. Free on iOS and Android — solo vs bots or live with friends.
+                {t('sa1873bdc')}
               </p>
               <StoreBadges campaign="website_hero" />
               <p className="text-[0.8rem] text-white/40 tracking-[0.02em] mt-4">
-                Entertainment only — no real money, gambling, or prizes.
+                {t('sfdd3e754')}
               </p>
             </div>
             <HeroCardFan className="sk-hero-media lg:justify-self-end" />
@@ -145,16 +151,16 @@ export default async function HomePage() {
           <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div>
               <p className="text-[0.75rem] font-medium tracking-[0.18em] uppercase text-gold/80 mb-3">
-                What is Jamaican Kalooki?
+                {t('sb174b56d')}
               </p>
               <h2
                 className="font-display text-[clamp(1.75rem,4vw,2.5rem)] font-normal leading-[1.15] text-ivory mb-5 text-pretty"
                 id="what-heading"
               >
-                Contract Rummy from Jamaica — on your phone
+                {t('sb88f08e0')}
               </h2>
               <p className="text-ivory/65 leading-relaxed mb-4">
-                Jamaican Kalooki (also spelled Kaluki) is <strong className="text-ivory/90 font-medium">Contract Rummy</strong>{' '}
+                Jamaican Kalooki (also spelled Kaluki) is <strong className="text-ivory/90 font-medium">{t('s7fcafbd9')}</strong>{' '}
                 with Jamaican rules: nine deals, each with a contract of{' '}
                 <strong className="text-ivory/90 font-medium">sets</strong> and{' '}
                 <strong className="text-ivory/90 font-medium">runs</strong>. Meet the contract, go out, keep your score
@@ -166,7 +172,7 @@ export default async function HomePage() {
                   className="text-gold hover:text-gold-lt underline-offset-2 hover:underline"
                   href="/jamaican-kalooki/"
                 >
-                  What is Jamaican Kalooki?
+                  {t('sb174b56d')}
                 </Link>{' '}
                 or the{' '}
                 <Link className="text-gold hover:text-gold-lt underline-offset-2 hover:underline" href="/rules/">
@@ -179,7 +185,7 @@ export default async function HomePage() {
                   className="inline-flex items-center min-h-11 text-sm font-semibold text-gold hover:text-gold-lt transition-colors"
                   href="/play/"
                 >
-                  Play Super Kalooki →
+                  {t('s89b768e7')}
                 </Link>
                 <a
                   className="inline-flex items-center min-h-11 text-sm font-semibold text-gold hover:text-gold-lt transition-colors"
@@ -189,13 +195,13 @@ export default async function HomePage() {
                   rel="noopener noreferrer"
                   target="_blank"
                 >
-                  Download on the App Store →
+                  {t('s4ccf753d')}
                 </a>
               </div>
             </div>
             <div className="rounded-[1.15rem] border border-white/12 bg-felt-deep/80 p-6 sm:p-8 ring-1 ring-black/30">
               <p className="text-[0.75rem] font-medium tracking-[0.18em] uppercase text-gold/80 mb-5">
-                This deal — example contract
+                {t('sfe26e1d1')}
               </p>
               <ContractMeldCards />
             </div>
@@ -208,40 +214,40 @@ export default async function HomePage() {
         >
           <div className="max-w-7xl mx-auto px-5 md:px-8 lg:px-12">
             <p className="text-[0.75rem] font-medium tracking-[0.18em] uppercase text-gold/80 mb-3">
-              How to play Super Kalooki
+              {t('sf646ec00')}
             </p>
             <h2
               className="font-display text-[clamp(1.75rem,4vw,2.5rem)] font-normal leading-[1.15] text-ivory mb-12 max-w-[28ch] text-pretty"
               id="play-heading"
             >
-              Deal in. Lay your contract. Race to go out.
+              {t('s77715cf5')}
             </h2>
 
             <div className="space-y-14 lg:space-y-20">
               <FeatureRow
-                alt="Round 1 of 9 contract card: lay three sets of three"
+                alt={t('s5969f042')}
                 body="Draw from the stock or take the discard, then lay sets and runs to meet that deal’s contract. Call when you can — then discard to stay lean."
                 href="/rules/"
                 image="/marketing/sk18-contract.jpg"
                 linkLabel="See contracts & scoring"
-                title="Meet the contract each deal"
+                title={t('s5dfc0e6a')}
               />
               <FeatureRow
-                alt="Scorecard for nine Kalooki deals, with a win badge and running totals"
+                alt={t('s72f1ab32')}
                 body="Track every round on a live scoreboard. Nine deals, changing contracts (333 through the full run), lowest cumulative score wins the match."
                 href="/rules/"
                 image="/marketing/sk18-scorecard.jpg"
                 linkLabel="How scoring works"
                 reverse
-                title="Nine deals. Lowest score wins."
+                title={t('sf3ddd2d9')}
               />
               <FeatureRow
-                alt="Super Kalooki lobby with Solo against bots and Host a table for friends side by side"
+                alt={t('sd2b2a11a')}
                 body="Practice solo against Beginner, Intermediate, or Expert bots, or host a private live online table for 4–6 players. Same Kalooki rules either way."
                 href="/faq/"
                 image="/marketing/sk18-lobby.jpg"
                 linkLabel="Modes & player counts"
-                title="Solo vs bots or live with friends"
+                title={t('sc5d2ca91')}
               />
             </div>
           </div>
@@ -256,17 +262,17 @@ export default async function HomePage() {
               className="font-display text-[clamp(1.5rem,3vw,2rem)] text-ivory mb-3"
               id="safe-heading"
             >
-              Free Kalooki for entertainment — not gambling
+              {t('s9d923292')}
             </h2>
             <p className="text-ivory/55 leading-relaxed">
               Super Kalooki involves no real-money wagering, no cash prizes, and no gambling. Optional public
               leaderboard wins are opt-in display names only. See our{' '}
               <Link className="text-gold hover:text-gold-lt" href="/privacy-policy/">
-                Privacy Policy
+                {t('s9db108ba')}
               </Link>{' '}
               and{' '}
               <Link className="text-gold hover:text-gold-lt" href="/terms-and-conditions/">
-                Terms
+                {t('sa55a275a')}
               </Link>
               .
             </p>
@@ -281,7 +287,7 @@ export default async function HomePage() {
             <div className="flex items-end justify-between flex-wrap gap-3 mb-10">
               <div>
                 <p className="text-[0.75rem] font-medium tracking-[0.18em] uppercase text-gold/80 mb-3">
-                  Kalooki guides
+                  {t('sabc46c22')}
                 </p>
                 <h2
                   className="font-display text-[clamp(1.75rem,4vw,2.5rem)] font-normal leading-[1.15] text-ivory max-w-[35ch] text-pretty m-0"
@@ -294,7 +300,7 @@ export default async function HomePage() {
                 className="text-[0.875rem] font-semibold text-gold no-underline whitespace-nowrap shrink-0 hover:text-gold-lt transition-colors duration-150 min-h-11 inline-flex items-center"
                 href="/blog/"
               >
-                All articles →
+                {t('s96fecf06')}
               </Link>
             </div>
             <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -323,7 +329,7 @@ export default async function HomePage() {
         >
           <div className="max-w-3xl mx-auto mb-10">
             <PhoneFrame
-              alt="Your turn at the Kalooki table: draw or take the discard"
+              alt={t('sc6fb7fc2')}
               src="/marketing/sk18-table.jpg"
             />
           </div>
@@ -331,11 +337,10 @@ export default async function HomePage() {
             className="font-display text-[clamp(1.75rem,4vw,2.625rem)] font-normal text-ivory m-0 mb-4"
             id="cta-heading"
           >
-            Download Super Kalooki free
+            {t('s8e9b692e')}
           </h2>
           <p className="text-ivory/65 mb-8 max-w-xl mx-auto leading-relaxed">
-            Start a private Kalooki table with friends — or practice Contract Rummy solo against bots. Free on the App
-            Store and for Android.
+            {t('s624875ea')}
           </p>
           <StoreBadges centered campaign="website_cta" />
         </section>

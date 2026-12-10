@@ -1,5 +1,6 @@
 'use client'
 
+import {useTranslations} from 'next-intl'
 import {AndroidMark} from '@/components/AndroidMark'
 import {ANDROID_DOWNLOAD_PUBLIC} from '@/lib/android'
 import {appStoreUrl} from '@/lib/app-store'
@@ -7,16 +8,15 @@ import Image from 'next/image'
 import {Link} from '@/i18n/navigation'
 import {usePathname, useRouter} from '@/i18n/navigation'
 import {LanguageSwitcher} from '@/components/LanguageSwitcher'
-import {useTranslations} from 'next-intl'
 import {useState, type MouseEvent} from 'react'
 
 const navKeys = [
   {href: '/jamaican-kalooki/', key: 's8471d5e0'},
-  {href: '/rules/', key: 'ui.rules'},
-  {href: '/play/', key: 'ui.play'},
-  {href: '/blog/', key: 'ui.blog'},
+  {href: '/rules/', key: 'sbb11a8e3'},
+  {href: '/play/', key: 's5d12bd53'},
+  {href: '/blog/', key: 's0b9d2b23'},
   {href: '/faq/', key: 's03688ba6'},
-  {href: '/about/', key: 'ui.about'},
+  {href: '/about/', key: 's6b21fb79'},
 ]
 
 const appStoreHref = appStoreUrl('website_header')
@@ -47,13 +47,13 @@ export function SiteHeader() {
         {t('s0a4470d6')}
       </a>
       <nav
-        aria-label="Main navigation"
+        aria-label={t('sefd197f3')}
         className="sk-glass-strong fixed inset-x-0 top-0 z-50 rounded-none border-x-0 border-t-0 pt-[env(safe-area-inset-top)]"
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 lg:px-8">
           <Link
             href="/"
-            aria-label={t('ui.homepage')}
+            aria-label={t('s61084a11')}
             className="flex min-h-11 shrink-0 items-center gap-3 no-underline"
           >
             <Image
@@ -65,7 +65,7 @@ export function SiteHeader() {
               priority
             />
             <span className="hidden text-[0.9375rem] font-semibold text-ivory sm:inline">
-              Super Kalooki
+              {t('s2965153e')}
             </span>
           </Link>
           <ul className="m-0 hidden list-none items-center p-0 lg:flex" role="list">
@@ -88,7 +88,7 @@ export function SiteHeader() {
           </ul>
           <div className="flex shrink-0 items-center gap-2">
             <a
-              aria-label="Super Kalooki on Instagram"
+              aria-label={t('s2f41d8f3')}
               className="hidden size-11 items-center justify-center rounded-control border border-white/20 text-ivory/70 no-underline lg:flex"
               href="https://www.instagram.com/superkalooki"
               rel="noopener noreferrer"
@@ -115,13 +115,13 @@ export function SiteHeader() {
       {open ? (
         <div className="fixed inset-0 z-40 lg:hidden" id="mobile-menu">
           <button
-            aria-label="Close menu overlay"
+            aria-label={t('s9e734d8c')}
             className="absolute inset-0 border-0 bg-[rgba(2,14,9,0.55)]"
             type="button"
             onClick={() => setOpen(false)}
           />
           <div
-            aria-label="Mobile navigation"
+            aria-label={t('s058f36b2')}
             className="sk-glass-strong absolute inset-y-0 right-0 z-[1] flex w-[min(100%,320px)] flex-col px-4 pb-[env(safe-area-inset-bottom)] pt-[var(--sk-header-offset)]"
             role="navigation"
           >
@@ -152,9 +152,10 @@ export function SiteHeader() {
 }
 
 function AppStoreLink({className = ''}: {className?: string}) {
+  const t = useTranslations()
   return (
     <a
-      aria-label="Download Super Kalooki on the App Store"
+      aria-label={t('sb4769f22')}
       className={`sk-btn sk-btn--gold ${className}`}
       data-cta="app-store"
       data-cta-campaign="website_header"
@@ -163,7 +164,7 @@ function AppStoreLink({className = ''}: {className?: string}) {
       target="_blank"
     >
       <AppleMark />
-      Download
+      {t('sa479c9c3')}
     </a>
   )
 }
@@ -175,15 +176,16 @@ function AndroidLink({
   className?: string
   onClick?: (event: MouseEvent<HTMLAnchorElement>) => void
 }) {
+  const t = useTranslations()
   return (
     <Link
-      aria-label="Download Super Kalooki for Android"
+      aria-label={t('s85c2bda4')}
       className={`sk-btn sk-btn--outline ${className}`}
       href="/android/"
       onClick={onClick}
     >
       <AndroidMark className="size-[18px] shrink-0" />
-      Android
+      {t('s1928f95c')}
     </Link>
   )
 }

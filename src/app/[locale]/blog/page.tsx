@@ -1,21 +1,27 @@
+import {getTranslations} from 'next-intl/server'
 import {alternatesFor} from '@/i18n/seo'
+import enMessages from '@/../messages/en.json'
 import {SiteFooter} from '@/components/SiteFooter'
 import {SiteHeader} from '@/components/SiteHeader'
 import {formatDate, getArticles} from '@/lib/content'
 import type {Metadata} from 'next'
 import {Link} from '@/i18n/navigation'
 
-const metadata: Metadata = {
-  title: 'Blog',
-  description: 'Articles and guides about Kalooki / Contract Rummy and Super Kalooki.',
-}
+const metadataFor = (t: (key: string) => string): Metadata => ({
+  title: t('s0b9d2b23'),
+  description: t('s1711a6dc'),
+})
+
+const metadata = metadataFor((key) => enMessages[key as keyof typeof enMessages] as string)
 
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params
-  return {...metadata, alternates: alternatesFor(locale, '/blog/')}
+  const t = await getTranslations({locale})
+  return {...metadataFor(t), alternates: alternatesFor(locale, '/blog/')}
 }
 
 export default async function BlogPage() {
+  const t = await getTranslations()
   const articles = await getArticles()
 
   return (
@@ -27,10 +33,10 @@ export default async function BlogPage() {
       >
         <header className="border-b border-black/[0.08] pb-7 mb-8">
           <span className="text-[0.75rem] font-medium tracking-[0.18em] uppercase text-gold-deep mb-2 block">
-            From the Blog
+            {t('sa3fc8a06')}
           </span>
           <h1 className="font-display text-[clamp(1.75rem,4vw,2.625rem)] font-normal text-text-dark m-0">
-            Articles
+            {t('s7c422841')}
           </h1>
         </header>
         <ul className="list-none m-0 p-0 flex flex-col gap-5">

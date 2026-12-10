@@ -1,17 +1,23 @@
+import {useTranslations} from 'next-intl'
 import {alternatesFor} from '@/i18n/seo'
+import enMessages from '@/../messages/en.json'
+import {getTranslations} from 'next-intl/server'
 import {SiteFooter} from '@/components/SiteFooter'
 import {SiteHeader} from '@/components/SiteHeader'
 import type {Metadata} from 'next'
 import {Link} from '@/i18n/navigation'
 
-const metadata: Metadata = {
-  title: 'Contact',
-  description: 'Contact Super Kalooki support, privacy, and general inquiries.',
-}
+const metadataFor = (t: (key: string) => string): Metadata => ({
+  title: t('sb37456c4'),
+  description: t('sfc602b9b'),
+})
+
+const metadata = metadataFor((key) => enMessages[key as keyof typeof enMessages] as string)
 
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params
-  return {...metadata, alternates: alternatesFor(locale, '/contact/')}
+  const t = await getTranslations({locale})
+  return {...metadataFor(t), alternates: alternatesFor(locale, '/contact/')}
 }
 
 const contacts = [
@@ -21,6 +27,7 @@ const contacts = [
 ]
 
 export default function ContactPage() {
+  const t = useTranslations()
   return (
     <div className="min-h-screen bg-ivory">
       <SiteHeader />
@@ -30,14 +37,14 @@ export default function ContactPage() {
       >
         <header className="border-b border-black/[0.08] pb-7 mb-8">
           <span className="text-[0.75rem] font-medium tracking-[0.18em] uppercase text-gold-deep mb-2 block">
-            Get in Touch
+            {t('s56cddd34')}
           </span>
           <h1 className="font-display text-[clamp(1.75rem,4vw,2.625rem)] font-normal text-text-dark m-0">
-            Contact Us
+            {t('s9ad0ccff')}
           </h1>
         </header>
         <p className="text-text-mid leading-relaxed">
-          Have a question, found a bug, or want to share feedback? We’re always happy to hear from our players.
+          {t('sa8313afa')}
         </p>
         <ul className="list-none m-0 p-0 flex flex-col gap-3 mt-8">
           {contacts.map((c) => (
@@ -57,16 +64,16 @@ export default function ContactPage() {
               rel="noopener noreferrer"
               target="_blank"
             >
-              Instagram: @superkalooki
+              {t('s848ab5bf')}
             </a>
           </li>
         </ul>
         <p className="text-text-muted text-sm mt-8">
-          Crofts Hill Holdings LLC, Florida, United States
+          {t('s6842aa0f')}
         </p>
         <p className="mt-6">
           <Link className="text-green-link hover:text-gold-deep underline-offset-2 hover:underline" href="/faq/">
-            Browse the FAQ →
+            {t('s9aa9a723')}
           </Link>
         </p>
       </main>

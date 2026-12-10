@@ -1,5 +1,6 @@
 'use client'
 
+import {useTranslations} from 'next-intl'
 import {OpenInAppButton} from '@/components/OpenInAppButton'
 import {useClientPlatform} from '@/hooks/useClientPlatform'
 import {useRelatedAppInstalled} from '@/hooks/useRelatedAppInstalled'
@@ -46,6 +47,7 @@ function dismissOpenInAppPrompt() {
  * iOS: soft Open (no install API); Smart App Banner still owns the Safari chrome OPEN.
  */
 export function OpenInAppPrompt({variant = 'installed'}: {variant?: 'installed'}) {
+  const t = useTranslations()
   const platform = useClientPlatform()
   const installState = useRelatedAppInstalled()
   const dismissed = useSyncExternalStore(
@@ -71,7 +73,7 @@ export function OpenInAppPrompt({variant = 'installed'}: {variant?: 'installed'}
     <div
       className="fixed inset-x-0 top-0 z-[60] px-3 pt-[max(0.5rem,env(safe-area-inset-top))] lg:hidden"
       role="region"
-      aria-label="Open in Super Kalooki"
+      aria-label={t('s2929606b')}
       data-sk-open-in-app={installed ? 'installed' : 'soft'}
     >
       <div className="sk-glass-strong mx-auto flex max-w-lg items-center gap-2 rounded-tile p-2 pl-3 shadow-[0_8px_24px_rgba(0,0,0,0.35)]">
@@ -83,10 +85,10 @@ export function OpenInAppPrompt({variant = 'installed'}: {variant?: 'installed'}
           className="sk-btn sk-btn--gold min-h-11 min-w-[5.5rem] shrink-0 px-4"
           emphasize
         >
-          Open
+          {t('scf9b7706')}
         </OpenInAppButton>
         <button
-          aria-label="Dismiss open in app prompt"
+          aria-label={t('sa258f9f4')}
           className="inline-grid size-11 shrink-0 place-items-center rounded-control border border-white/15 bg-transparent text-ivory/50"
           type="button"
           onClick={dismissOpenInAppPrompt}

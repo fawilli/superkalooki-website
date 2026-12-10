@@ -1,22 +1,22 @@
+import {useTranslations} from 'next-intl'
 import {CookieSettingsLink} from '@/components/CookieConsent'
 import {ANDROID_DOWNLOAD_PUBLIC, ANDROID_PAGE_PATH} from '@/lib/android'
 import {appStoreUrl} from '@/lib/app-store'
 import Image from 'next/image'
-import {useTranslations} from 'next-intl'
 import {Link} from '@/i18n/navigation'
 
 const linkKeys = [
-  {href: '/', key: 'ui.home'},
+  {href: '/', key: 's70f8bb9a'},
   {href: '/jamaican-kalooki/', key: 's8471d5e0'},
-  {href: '/rules/', key: 'ui.rules'},
-  {href: '/play/', key: 'ui.play'},
-  {href: '/blog/', key: 'ui.blog'},
+  {href: '/rules/', key: 'sbb11a8e3'},
+  {href: '/play/', key: 's5d12bd53'},
+  {href: '/blog/', key: 's0b9d2b23'},
   {href: '/faq/', key: 's03688ba6'},
-  {href: '/about/', key: 'ui.about'},
+  {href: '/about/', key: 's6b21fb79'},
   {href: '/contact/', key: 'sb37456c4'},
-  {href: '/privacy-policy/', key: 'ui.privacy'},
+  {href: '/privacy-policy/', key: 'scf01481f'},
   {href: '/terms-and-conditions/', key: 'sa55a275a'},
-  {href: '/cookie-policy/', key: 'ui.cookies'},
+  {href: '/cookie-policy/', key: 's524cf50b'},
 ]
 
 export function SiteFooter() {
@@ -30,7 +30,7 @@ export function SiteFooter() {
       <div className="flex flex-col gap-7 pb-7 border-b border-white/[0.06] md:flex-row md:items-start md:justify-between">
         <Link
           href="/"
-          aria-label={t('ui.homepage')}
+          aria-label={t('s61084a11')}
           className="flex items-center gap-3 no-underline min-h-11"
         >
           <Image
@@ -40,7 +40,7 @@ export function SiteFooter() {
             src="/app-icon.png"
             width={44}
           />
-          <span className="text-sm font-semibold text-ivory/70">Super Kalooki</span>
+          <span className="text-sm font-semibold text-ivory/70">{t('s2965153e')}</span>
         </Link>
         <ul className="flex flex-wrap gap-x-5 gap-y-[0.375rem] list-none m-0 p-0" role="list">
           {links.map((item) => (
@@ -62,7 +62,7 @@ export function SiteFooter() {
               rel="noopener noreferrer"
               target="_blank"
             >
-              Download on App Store
+              {t('scf50c2b9')}
             </a>
           </li>
           {ANDROID_DOWNLOAD_PUBLIC ? (
@@ -72,7 +72,7 @@ export function SiteFooter() {
                 data-cta="android-apk"
                 href={ANDROID_PAGE_PATH}
               >
-                Download for Android
+                {t('sa35a4ede')}
               </Link>
             </li>
           ) : null}
@@ -86,7 +86,7 @@ export function SiteFooter() {
           © {new Date().getFullYear()} Super Kalooki — Crofts Hill Holdings LLC, Florida, United States
         </p>
         <p className="text-[0.8rem] text-white/50 m-0">
-          For entertainment only — no real money, no gambling, no prizes.
+          {t('s69a1e6ce')}
         </p>
       </div>
     </footer>

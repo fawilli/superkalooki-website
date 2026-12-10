@@ -1,4 +1,7 @@
+import {useTranslations} from 'next-intl'
 import {alternatesFor} from '@/i18n/seo'
+import enMessages from '@/../messages/en.json'
+import {getTranslations} from 'next-intl/server'
 import {GuideLayout} from '@/components/GuideLayout'
 import {
   AI_SUMMARY,
@@ -16,27 +19,31 @@ import {
 import type {Metadata} from 'next'
 import {Link} from '@/i18n/navigation'
 
-const metadata: Metadata = {
-  title: 'What Is Jamaican Kalooki? — Contract Rummy from Jamaica',
+const metadataFor = (t: (key: string) => string): Metadata => ({
+  title: t('s8935de55'),
   description:
-    'Jamaican Kalooki is Contract Rummy with nine deals, sets and runs, jokers, and Jamaican scoring. Learn the rules and play Super Kalooki free on iOS and Android.',
+    t('sd96394ab'),
   openGraph: {
-    title: 'What Is Jamaican Kalooki?',
+    title: t('s9d1bb23e'),
     description: CANONICAL_DEFINITION,
     url: '/jamaican-kalooki/',
   },
-}
+})
+
+const metadata = metadataFor((key) => enMessages[key as keyof typeof enMessages] as string)
 
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params
-  return {...metadata, alternates: alternatesFor(locale, '/jamaican-kalooki/')}
+  const t = await getTranslations({locale})
+  return {...metadataFor(t), alternates: alternatesFor(locale, '/jamaican-kalooki/')}
 }
 
 export default function JamaicanKalookiHubPage() {
+  const t = useTranslations()
   const jsonLd = graphJsonLd([
     organizationJsonLd(),
     webPageJsonLd({
-      name: 'What Is Jamaican Kalooki?',
+      name: t('s9d1bb23e'),
       description: metadata.description as string,
       path: '/jamaican-kalooki/',
     }),
@@ -49,20 +56,19 @@ export default function JamaicanKalookiHubPage() {
       eyebrow="Jamaican Kalooki"
       jsonLd={jsonLd}
       summary={AI_SUMMARY}
-      title="What is Jamaican Kalooki?"
+      title={t('sb174b56d')}
     >
       <p>{CANONICAL_DEFINITION}</p>
       <p>{NOT_KALOOKI_40_51}</p>
 
-      <h2>The game at the table</h2>
+      <h2>{t('sa41054ea')}</h2>
       <p>
         At a Jamaican Kalooki table you are not racing to hit 40 or 51. You work through nine deals. Each deal asks for
         a different <strong>contract</strong> — a mix of sets (threes) and runs (fours). Lay that contract, shed your
         cards, and keep the deadwood low. When the ninth deal ends, the lowest score wins.
       </p>
       <p>
-        Super Kalooki is that game on your phone: same contracts, calling, and scoring — solo against bots or live with
-        4–6 friends.
+        {t('sce7b95f7')}
       </p>
       <p>
         Ready for detail? Read the <Link href="/rules/">full rules</Link>,{' '}
@@ -71,7 +77,7 @@ export default function JamaicanKalookiHubPage() {
         <Link href="/play/">download Super Kalooki</Link>.
       </p>
 
-      <h2>Words you will hear</h2>
+      <h2>{t('sbe47b281')}</h2>
       <dl>
         {DEFINED_TERMS.map((item) => (
           <div key={item.term} className="mb-4">
@@ -81,7 +87,7 @@ export default function JamaicanKalookiHubPage() {
         ))}
       </dl>
 
-      <h2>Common questions</h2>
+      <h2>{t('sf07ac22a')}</h2>
       {DIFFERENTIATION_FAQS.map((faq) => (
         <div key={faq.question} className="mb-5">
           <h3 className="!text-base !font-semibold !border-0 !pb-0">{faq.question}</h3>
