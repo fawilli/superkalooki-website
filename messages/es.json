@@ -8,7 +8,17 @@
   "about": "Acerca de",
   "privacy": "Privacidad",
   "cookies": "Cookies",
-  "homepage": "Super Kalooki – Página de inicio"
+  "homepage": "Super Kalooki – Página de inicio",
+  "cookie": {
+   "title": "Preferencias de cookies",
+   "desc": "Usamos cookies necesarias para que el sitio funcione. Con tu permiso, también usamos cookies de analítica (Google Analytics y Microsoft Clarity) para entender cómo se usa. Consulta nuestra",
+   "policy": "Política de cookies",
+   "analytics": "Analítica",
+   "analyticsDesc": " — ayúdanos a mejorar Super Kalooki.com (GA4 + Clarity). Recomendado; desmarca la casilla para rechazar.",
+   "accept": "Aceptar",
+   "customize": "Personalizar",
+   "reject": "Rechazar"
+  }
  },
  "s029d32ad": "¿Qué diferencia al Kalooki jamaicano del Kalooki 40/51?",
  "s02ae5b0f": "Tres escaleras de 4",

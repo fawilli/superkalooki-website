@@ -8,7 +8,17 @@
   "about": "About",
   "privacy": "Privacy",
   "cookies": "Cookies",
-  "homepage": "Super Kalooki – Homepage"
+  "homepage": "Super Kalooki – Homepage",
+  "cookie": {
+   "title": "Cookie preferences",
+   "desc": "We use necessary cookies to run the site. With your permission we also use analytics cookies (Google Analytics and Microsoft Clarity) to understand usage. See our",
+   "policy": "Cookie Policy",
+   "analytics": "Analytics",
+   "analyticsDesc": " — help us improve Super Kalooki.com (GA4 + Clarity). Recommended; uncheck to decline.",
+   "accept": "Accept",
+   "customize": "Customize",
+   "reject": "Reject"
+  }
  },
  "s01accb32": "in Solo, then host a live table.",
  "s01e83425": "Play Super Kalooki solo against bots to rehearse contracts, then host a live table for 4–6 friends. Same Jamaican rules either way —",

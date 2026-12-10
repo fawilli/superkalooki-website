@@ -48,11 +48,11 @@ export default function ScoringPage() {
       name: t('sb25fa17e'),
       description: 'Score deadwood when a player goes out; lowest cumulative total after nine deals wins.',
       steps: [
-        'When a player goes out, remaining cards in each hand are deadwood.',
-        'Add each deadwood card’s penalty value to that player’s cumulative score.',
-        'If the winner went down and out, opponents score double and the winner gets a −50 bonus.',
-        'Apply a 50-point penalty for over-calling when it occurs.',
-        'After nine deals, the lowest cumulative score wins the match.',
+        t('sd915d7fa'),
+        t('sd600feda'),
+        t('sd7d573fd'),
+        t('s8cc69a8b'),
+        t('s7daae090'),
       ],
     }),
   ])
