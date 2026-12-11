@@ -57,7 +57,7 @@ export default function AboutPage() {
         <section className="px-5 py-16 sm:px-8 lg:px-12 max-w-3xl mx-auto">
           <h2 className="font-display text-[clamp(1.4rem,3vw,1.85rem)] text-ivory mb-4">{t('scdab4463')}</h2>
           <p className="text-ivory/65 leading-relaxed mb-4">
-            Super Kalooki is published by <strong className="text-ivory/90 font-medium">{t('s1ca78b91')}</strong>
+            {t('s8beca5cb')} <strong className="text-ivory/90 font-medium">{t('s1ca78b91')}</strong>
             , Florida, United States. We build mobile card games that respect the real table — clear rules, fair
             scoring, and entertainment-first play with no real-money gambling.
           </p>
@@ -65,11 +65,11 @@ export default function AboutPage() {
             {t('s6b37bdff')}
           </p>
           <p className="text-ivory/65 leading-relaxed">
-            Want the full contracts and scoring? See the{' '}
+            {t('scb684864')}{' '}
             <Link className="text-gold hover:text-gold-lt" href="/rules/">
               rules
             </Link>
-            . Common questions live in the{' '}
+            {t('sc925de0c')}{' '}
             <Link className="text-gold hover:text-gold-lt" href="/faq/">
               {t('s03688ba6')}
             </Link>
@@ -97,11 +97,11 @@ export default function AboutPage() {
           </div>
           <StoreBadges campaign="website_about" />
           <p className="mt-10 text-sm text-ivory/45">
-            Press or partnership inquiries:{' '}
+            {t('s54a47a58')}{' '}
             <a className="text-gold hover:text-gold-lt" href="mailto:superkalookigame@gmail.com">
               superkalookigame@gmail.com
             </a>
-            . Or visit{' '}
+            {t('sff4a8c47')}{' '}
             <Link className="text-gold hover:text-gold-lt" href="/contact/">
               {t('sb37456c4')}
             </Link>

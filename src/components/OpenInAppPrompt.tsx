@@ -64,10 +64,10 @@ export function OpenInAppPrompt({variant = 'installed'}: {variant?: 'installed'}
   if (platform === 'android' && installState === 'checking') return null
   if (platform === 'android' && !installed && installState !== 'unknown') return null
 
-  const title = installed ? 'Super Kalooki is installed' : 'Have Super Kalooki?'
+  const title = installed ? t('sa1c10bf5') : t('s9585f64c')
   const body = installed
-    ? 'Open the app for the full table — faster than the browser.'
-    : 'Open the app if it is on this phone. Otherwise grab it below.'
+    ? t('s8aab34d6')
+    : t('s1bba4bea')
 
   return (
     <div

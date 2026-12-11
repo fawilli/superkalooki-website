@@ -1,4 +1,5 @@
 import {useTranslations} from 'next-intl'
+import {LanguageSwitcher} from '@/components/LanguageSwitcher'
 import {CookieSettingsLink} from '@/components/CookieConsent'
 import {ANDROID_DOWNLOAD_PUBLIC, ANDROID_PAGE_PATH} from '@/lib/android'
 import {appStoreUrl} from '@/lib/app-store'
@@ -81,9 +82,10 @@ export function SiteFooter() {
           </li>
         </ul>
       </div>
-      <div className="pt-5 flex flex-col gap-[0.375rem] text-center md:flex-row md:justify-between md:text-left">
+      <LanguageSwitcher variant="list" className="flex justify-center pt-3 md:justify-start" />
+      <div className="pt-2 flex flex-col gap-[0.375rem] text-center md:flex-row md:justify-between md:text-left">
         <p className="text-[0.8rem] text-white/50 m-0">
-          © {new Date().getFullYear()} Super Kalooki — Crofts Hill Holdings LLC, Florida, United States
+          © {new Date().getFullYear()} {t('sef769735')}
         </p>
         <p className="text-[0.8rem] text-white/50 m-0">
           {t('s69a1e6ce')}

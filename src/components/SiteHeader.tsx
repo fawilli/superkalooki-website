@@ -96,13 +96,13 @@ export function SiteHeader() {
             >
               <InstagramIcon />
             </a>
-            <LanguageSwitcher className="hidden lg:block" />
+            <LanguageSwitcher />
             {ANDROID_DOWNLOAD_PUBLIC ? <AndroidLink className="hidden lg:inline-flex" /> : null}
             <AppStoreLink />
             <button
               aria-controls="mobile-menu"
               aria-expanded={open}
-              aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-label={open ? t('s53cad4d7') : t('s5f83b0b6')}
               className="inline-grid size-11 place-items-center rounded-control border border-white/20 bg-transparent text-ivory lg:hidden"
               type="button"
               onClick={() => setOpen((v) => !v)}

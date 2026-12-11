@@ -1,4 +1,5 @@
 import {useTranslations} from 'next-intl'
+import {makeTr} from '@/i18n/tr'
 import Image from 'next/image'
 
 type FanCard = {
@@ -22,12 +23,13 @@ const HERO_FAN: FanCard[] = [
 
 /** Overlapping hand of real Super Kalooki card art for the marketing hero. */
 export function HeroCardFan({className = ''}: {className?: string}) {
+  const L = makeTr(useTranslations())
   return (
     <div
       aria-hidden="true"
       className={`relative mx-auto h-[280px] w-full max-w-xl sm:h-[340px] lg:h-[400px] ${className}`}
     >
-      {HERO_FAN.map((card) => (
+      {L(HERO_FAN).map((card) => (
         <div
           key={card.src}
           className="absolute w-[108px] sm:w-[128px] lg:w-[148px] drop-shadow-[0_18px_28px_rgba(0,0,0,0.55)] transition-transform duration-500 ease-out will-change-transform hover:-translate-y-2"
@@ -68,10 +70,11 @@ const CONTRACT_RUN = [
 /** Compact contract melds (set of 3 + run of 4) using real card art. */
 export function ContractMeldCards({className = ''}: {className?: string}) {
   const t = useTranslations()
+  const L = makeTr(t)
   return (
     <div className={`flex flex-col gap-5 ${className}`}>
-      <MeldRow label={t('sc3cb3f37')} cards={CONTRACT_SET} />
-      <MeldRow label={t('sa274c087')} cards={CONTRACT_RUN} />
+      <MeldRow label={t('sc3cb3f37')} cards={L(CONTRACT_SET)} />
+      <MeldRow label={t('sa274c087')} cards={L(CONTRACT_RUN)} />
     </div>
   )
 }

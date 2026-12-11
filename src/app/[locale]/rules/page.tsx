@@ -1,4 +1,5 @@
 import {useTranslations} from 'next-intl'
+import {makeTr} from '@/i18n/tr'
 import {alternatesFor} from '@/i18n/seo'
 import enMessages from '@/../messages/en.json'
 import {getTranslations} from 'next-intl/server'
@@ -42,6 +43,7 @@ const metadata = metadataFor((key) => enMessages[key as keyof typeof enMessages]
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params
   const t = await getTranslations({locale})
+  const L = makeTr(t)
   return {...metadataFor(t), alternates: alternatesFor(locale, '/rules/')}
 }
 
@@ -55,7 +57,8 @@ const howToPlaySteps = [
 
 export default function RulesPage() {
   const t = useTranslations()
-  const html = readFileSync(join(process.cwd(), 'src/content/rules.html'), 'utf8')
+  const L = makeTr(t)
+  const html = L.html(readFileSync(join(process.cwd(), 'src/content/rules.html'), 'utf8'))
   const jsonLd = graphJsonLd([
     organizationJsonLd(),
     webPageJsonLd({
@@ -65,15 +68,15 @@ export default function RulesPage() {
     }),
     howToJsonLd({
       name: t('sf5747d0f'),
-      description: AI_SUMMARY,
-      steps: howToPlaySteps,
+      description: L(AI_SUMMARY),
+      steps: L(howToPlaySteps),
     }),
-    faqPageJsonLd(DIFFERENTIATION_FAQS),
+    faqPageJsonLd(L(DIFFERENTIATION_FAQS)),
   ])
 
   return (
     <div className="min-h-screen bg-ivory">
-      <JsonLd data={jsonLd} />
+      <JsonLd data={L(jsonLd)} />
       <SiteHeader />
       <main
         className="sk-below-header mx-auto max-w-[860px] px-[1.125rem] pb-12 sm:px-6 sm:pb-14 lg:px-8 lg:pb-18"
@@ -88,13 +91,13 @@ export default function RulesPage() {
           </h1>
         </header>
 
-        <AiSummary>{AI_SUMMARY}</AiSummary>
+        <AiSummary>{L(AI_SUMMARY)}</AiSummary>
 
         <aside className="rounded-xl border border-gold/35 bg-gold/10 px-4 py-4 mb-8">
           <p className="text-[0.7rem] font-medium tracking-[0.16em] uppercase text-gold-deep m-0 mb-2">
-            Not Kalooki 40 or 51
+            {t('sffad58fe')}
           </p>
-          <p className="text-[0.95rem] leading-relaxed text-text-mid m-0">{NOT_KALOOKI_40_51}</p>
+          <p className="text-[0.95rem] leading-relaxed text-text-mid m-0">{L(NOT_KALOOKI_40_51)}</p>
         </aside>
 
         <div
@@ -107,7 +110,7 @@ export default function RulesPage() {
             {t('s32399f46')}
           </p>
           <ul className="grid gap-2 sm:grid-cols-2 list-none m-0 p-0">
-            {GUIDE_LINKS.filter((l) => l.href !== '/rules/').map((link) => (
+            {L(GUIDE_LINKS).filter((l) => l.href !== '/rules/').map((link) => (
               <li key={link.href}>
                 <Link
                   className="inline-flex items-center min-h-11 text-sm font-semibold text-green-link no-underline hover:text-gold-deep underline-offset-2 hover:underline"
