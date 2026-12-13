@@ -1,4 +1,5 @@
 import {getTranslations} from 'next-intl/server'
+import {makeTr} from '@/i18n/tr'
 import {alternatesFor} from '@/i18n/seo'
 import enMessages from '@/../messages/en.json'
 import {PhoneFrame} from '@/components/PhoneFrame'
@@ -44,6 +45,7 @@ const metadata = metadataFor((key) => enMessages[key as keyof typeof enMessages]
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params
   const t = await getTranslations({locale})
+  const L = makeTr(t)
   return {...metadataFor(t), alternates: alternatesFor(locale, '/play/')}
 }
 
@@ -51,6 +53,7 @@ type PlaySearchParams = Promise<{join?: string; seats?: string; resumeSolo?: str
 
 export default async function PlayPage({searchParams}: {searchParams: PlaySearchParams}) {
   const t = await getTranslations()
+  const L = makeTr(t)
   const params = await searchParams
   const join = typeof params.join === 'string' ? params.join : undefined
   const seats = typeof params.seats === 'string' ? params.seats : undefined
@@ -63,12 +66,12 @@ export default async function PlayPage({searchParams}: {searchParams: PlaySearch
       description: metadata.description as string,
       path: '/play/',
     }),
-    faqPageJsonLd(PLAY_FAQS),
+    faqPageJsonLd(L(PLAY_FAQS)),
   ])
 
   return (
     <div className="min-h-screen bg-felt text-ivory">
-      <JsonLd data={jsonLd} />
+      <JsonLd data={L(jsonLd)} />
       <SiteHeader />
       <main id="main-content">
         <div className="pt-[var(--sk-header-offset)]">
@@ -94,7 +97,7 @@ export default async function PlayPage({searchParams}: {searchParams: PlaySearch
         </section>
 
         <section className="px-5 py-14 sm:px-8 lg:px-12 max-w-3xl mx-auto">
-          <AiSummary tone="dark">{AI_SUMMARY}</AiSummary>
+          <AiSummary tone="dark">{L(AI_SUMMARY)}</AiSummary>
 
           <h2 className="font-display text-[clamp(1.4rem,3vw,1.85rem)] text-ivory mb-3">
             {t('sed5d4a1d')}
@@ -108,9 +111,9 @@ export default async function PlayPage({searchParams}: {searchParams: PlaySearch
               href="https://developers.google.com/search/docs/appearance/ai-features"
               rel="noopener noreferrer"
             >
-              people-first, crawlable, snippet-eligible
+              {t('sc81e050e')}
             </a>{' '}
-            pages as Search — not a special llms.txt file.
+            {t('s63649dbd')}
           </p>
 
           <div className="grid sm:grid-cols-2 gap-10 items-center mb-14">
@@ -126,16 +129,16 @@ export default async function PlayPage({searchParams}: {searchParams: PlaySearch
                 Open the Super Kalooki App Store listing and tap Get. The app is free on iPhone and iPad. Entertainment
                 only — no real money, gambling, or prizes. Practice{' '}
                 <Link className="text-gold font-semibold no-underline hover:text-gold-lt" href="/jamaican-kalooki/tacking/">
-                  call and tack
+                  {t('s18144a08')}
                 </Link>{' '}
-                in Solo, then host a live table.
+                {t('s01accb32')}
               </p>
               <ul className="text-ivory/60 leading-relaxed space-y-2 list-disc pl-5 m-0">
-                <li>Nine contract deals (333 → 4444)</li>
+                <li>{t('s900c060e')}</li>
                 <li>
-                  Sets, runs, calling, and{' '}
+                  {t('s7801c899')}{' '}
                   <Link className="text-gold font-semibold no-underline hover:text-gold-lt" href="/jamaican-kalooki/tacking/">
-                    tacking
+                    {t('sae625366')}
                   </Link>
                 </li>
                 <li>{t('s9b8f9e68')}</li>
@@ -144,7 +147,7 @@ export default async function PlayPage({searchParams}: {searchParams: PlaySearch
           </div>
 
           <h2 className="font-display text-[clamp(1.4rem,3vw,1.85rem)] text-ivory mb-4">{t('sf07ac22a')}</h2>
-          {PLAY_FAQS.map((faq) => (
+          {L(PLAY_FAQS).map((faq) => (
             <div key={faq.question} className="mb-5">
               <h3 className="font-display text-base font-semibold text-ivory m-0 mb-2">{faq.question}</h3>
               <p className="text-ivory/60 leading-relaxed m-0">{faq.answer}</p>
@@ -156,7 +159,7 @@ export default async function PlayPage({searchParams}: {searchParams: PlaySearch
               {t('s341e058b')}
             </p>
             <ul className="grid gap-2 sm:grid-cols-2 list-none m-0 p-0">
-              {GUIDE_LINKS.filter((l) => l.href !== '/play/').map((link) => (
+              {L(GUIDE_LINKS).filter((l) => l.href !== '/play/').map((link) => (
                 <li key={link.href}>
                   <Link
                     className="inline-flex items-center min-h-11 text-sm font-semibold text-gold no-underline hover:text-gold-lt"

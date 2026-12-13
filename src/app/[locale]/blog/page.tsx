@@ -1,4 +1,5 @@
 import {getTranslations} from 'next-intl/server'
+import {makeTr} from '@/i18n/tr'
 import {alternatesFor} from '@/i18n/seo'
 import enMessages from '@/../messages/en.json'
 import {SiteFooter} from '@/components/SiteFooter'
@@ -17,12 +18,14 @@ const metadata = metadataFor((key) => enMessages[key as keyof typeof enMessages]
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params
   const t = await getTranslations({locale})
+  const L = makeTr(t)
   return {...metadataFor(t), alternates: alternatesFor(locale, '/blog/')}
 }
 
 export default async function BlogPage() {
   const t = await getTranslations()
-  const articles = await getArticles()
+  const L = makeTr(t)
+  const articles = L(await getArticles())
 
   return (
     <div className="min-h-screen bg-ivory">

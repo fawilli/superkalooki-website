@@ -6,6 +6,7 @@ import {
   readConsent,
   writeConsent,
 } from '@/lib/consent'
+import {useTranslations} from 'next-intl'
 import {Link} from '@/i18n/navigation'
 import {useEffect, useState} from 'react'
 
@@ -66,6 +67,7 @@ function loadAnalytics() {
  * Preference is stored in a cookie + localStorage — no third-party CMP.
  */
 export function CookieConsent() {
+  const t = useTranslations('ui')
   const [ready, setReady] = useState(false)
   const [open, setOpen] = useState(false)
   const [draftAnalytics, setDraftAnalytics] = useState(true)
@@ -121,13 +123,12 @@ export function CookieConsent() {
     >
       <div className="sk-glass-strong mx-auto max-w-3xl rounded-tile p-4 text-ivory sm:p-6">
         <h2 className="font-display m-0 mb-2 text-2xl text-ivory" id="sk-cookie-title">
-          Cookie preferences
+          {t('cookie.title')}
         </h2>
         <p className="text-sm text-ivory/65 leading-relaxed m-0 mb-4" id="sk-cookie-desc">
-          We use necessary cookies to run the site. With your permission we also use analytics cookies (Google
-          Analytics and Microsoft Clarity) to understand usage. See our{' '}
+          {t('cookie.desc')}{' '}
           <Link className="text-gold hover:text-gold-lt underline-offset-2 hover:underline" href="/cookie-policy/">
-            Cookie Policy
+            {t('cookie.policy')}
           </Link>
           .
         </p>
@@ -140,20 +141,20 @@ export function CookieConsent() {
             onChange={(e) => setDraftAnalytics(e.target.checked)}
           />
           <span className="text-sm text-ivory/80 leading-snug">
-            <strong className="text-ivory font-semibold">Analytics</strong> — help us improve Super Kalooki.com
-            (GA4 + Clarity). Recommended; uncheck to decline.
+            <strong className="text-ivory font-semibold">{t('cookie.analytics')}</strong>
+            {t('cookie.analyticsDesc')}
           </span>
         </label>
 
         <div className="sk-consent-actions flex flex-wrap gap-2">
           <button className="sk-btn sk-btn--glass" type="button" onClick={() => save(true)}>
-            Accept
+            {t('cookie.accept')}
           </button>
           <button className="sk-btn sk-btn--glass" type="button" onClick={() => save(draftAnalytics)}>
-            Customize
+            {t('cookie.customize')}
           </button>
           <button className="sk-btn sk-btn--glass" type="button" onClick={() => save(false)}>
-            Reject
+            {t('cookie.reject')}
           </button>
         </div>
       </div>
@@ -162,13 +163,14 @@ export function CookieConsent() {
 }
 
 export function CookieSettingsLink({className = ''}: {className?: string}) {
+  const t = useTranslations()
   return (
     <button
       className={`bg-transparent border-0 p-0 cursor-pointer text-inherit font-inherit ${className}`}
       type="button"
       onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS_EVENT))}
     >
-      Cookie settings
+      {t('s9e0cba87')}
     </button>
   )
 }

@@ -8,5 +8,9 @@ export default getRequestConfig(async ({requestLocale}) => {
   const locale = hasLocale(routing.locales, requested) ? requested : routing.defaultLocale
   // Untranslated or not-yet-approved keys fall back to English per key.
   const localized = locale === 'en' ? {} : (await import(`../../messages/${locale}.json`)).default
-  return {locale, messages: {...en, ...localized}}
+  // Preview/dev only: AI-translated strings still awaiting native review are shown so the whole page can be checked.
+  // Production (VERCEL_ENV=production) ships approved translations only; everything else stays English.
+  const showDrafts = process.env.VERCEL_ENV !== 'production' && locale !== 'en'
+  const draft = showDrafts ? (await import(`../../messages/draft/${locale}.json`)).default : {}
+  return { locale, messages: { ...en, ...draft, ...localized } }
 })
