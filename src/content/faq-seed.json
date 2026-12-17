@@ -51,7 +51,7 @@
   {
     "_type": "faqItem",
     "question": "What game modes are available?",
-    "answer": "Single Player (against bots at Beginner, Intermediate, or Expert level) and Live Online with friends. Voice, video, and custom rules are coming soon for live online games.",
+    "answer": "Solo against a mixed table of strong bots (no difficulty picker) and Live Online with friends. Voice, video, and custom rules are coming soon for live online games.",
     "category": "general",
     "sortOrder": 8
   },
@@ -64,8 +64,8 @@
   },
   {
     "_type": "faqItem",
-    "question": "What are the bot difficulty levels?",
-    "answer": "Beginner (Lucky Larry), Intermediate (Steady Sandra), and Expert (Sharp Shane).",
+    "question": "Do I pick bot difficulty in Solo?",
+    "answer": "No. Solo always seats a mixed table of strong bots for you — there is no Beginner, Intermediate, or Expert picker in the lobby.",
     "category": "general",
     "sortOrder": 10
   },

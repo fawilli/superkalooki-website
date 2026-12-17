@@ -45,7 +45,7 @@ THIS IS JAMAICAN KALOOKI
 • Not Kalooki 40 or Kalooki 51 (different point-threshold variants)
 
 HOW YOU PLAY
-• Solo against Beginner, Intermediate, or Expert bots
+• Solo against a mixed table of strong bots (no difficulty picker)
 • Live private tables for 4–6 friends
 • Draw, lay your contract, call, discard — race to go out
 

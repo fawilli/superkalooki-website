@@ -232,7 +232,7 @@ export default async function HomePage() {
               />
               <FeatureRow
                 alt="Super Kalooki lobby with Solo against bots and Host a table for friends side by side"
-                body="Practice solo against Beginner, Intermediate, or Expert bots, or host a private live online table for 4–6 players. Same Kalooki rules either way."
+                body="Practice solo against a mixed table of strong bots (no difficulty picker), or host a private live online table for 4–6 players. Same Kalooki rules either way."
                 href="/faq/"
                 image="/marketing/sk18-lobby.jpg"
                 linkLabel="Modes & player counts"
