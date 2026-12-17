@@ -53,6 +53,19 @@ const nextConfig: NextConfig = {
         destination: 'https://superkalooki.com/:path*',
         permanent: true,
       },
+      // Vanity short links → UTM (302 so campaigns can rotate without sticky SEO)
+      {
+        source: '/li',
+        destination:
+          '/?utm_source=linkedin&utm_medium=social&utm_campaign=buildinpublic-2026-12',
+        permanent: false,
+      },
+      {
+        source: '/li/',
+        destination:
+          '/?utm_source=linkedin&utm_medium=social&utm_campaign=buildinpublic-2026-12',
+        permanent: false,
+      },
       ...articleSlugs.map((slug) => ({
         source: `/${slug}`,
         destination: `/blog/${slug}`,
