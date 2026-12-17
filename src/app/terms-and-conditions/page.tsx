@@ -6,6 +6,7 @@ import {join} from 'node:path'
 export const metadata: Metadata = {
   title: 'Terms and Conditions',
   description: 'Terms and Conditions for Super Kalooki.',
+  alternates: {canonical: '/terms-and-conditions/'},
 }
 
 export default function TermsPage() {

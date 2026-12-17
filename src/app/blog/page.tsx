@@ -7,6 +7,7 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: 'Blog',
   description: 'Articles and guides about Kalooki / Contract Rummy and Super Kalooki.',
+  alternates: {canonical: '/blog/'},
 }
 
 export default async function BlogPage() {

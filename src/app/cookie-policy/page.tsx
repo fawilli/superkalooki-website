@@ -6,6 +6,7 @@ import {join} from 'node:path'
 export const metadata: Metadata = {
   title: 'Cookie Policy',
   description: 'Cookie Policy for Super Kalooki and superkalooki.com.',
+  alternates: {canonical: '/cookie-policy/'},
 }
 
 export default function CookiePolicyPage() {

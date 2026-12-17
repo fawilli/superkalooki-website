@@ -39,11 +39,11 @@ export function SiteFooter() {
           />
           <span className="text-sm font-semibold text-ivory/70">Super Kalooki</span>
         </Link>
-        <ul className="flex flex-wrap gap-x-5 gap-y-[0.375rem] list-none m-0 p-0" role="list">
+        <ul className="flex flex-wrap gap-x-4 gap-y-1 list-none m-0 p-0" role="list">
           {links.map((item) => (
             <li key={item.href}>
               <Link
-                className="text-sm font-normal text-white/60 no-underline transition-colors duration-150 hover:text-gold"
+                className="inline-flex min-h-11 items-center text-sm font-normal text-white/60 no-underline transition-colors duration-150 hover:text-gold"
                 href={item.href}
               >
                 {item.label}
@@ -52,7 +52,7 @@ export function SiteFooter() {
           ))}
           <li>
             <a
-              className="text-sm font-semibold text-gold no-underline transition-colors duration-150 hover:text-gold-lt"
+              className="inline-flex min-h-11 items-center text-sm font-semibold text-gold no-underline transition-colors duration-150 hover:text-gold-lt"
               data-cta="app-store"
               data-cta-campaign="website_footer"
               href={appStoreUrl('website_footer')}
@@ -65,7 +65,7 @@ export function SiteFooter() {
           {ANDROID_DOWNLOAD_PUBLIC ? (
             <li>
               <Link
-                className="text-sm font-semibold text-gold no-underline transition-colors duration-150 hover:text-gold-lt"
+                className="inline-flex min-h-11 items-center text-sm font-semibold text-gold no-underline transition-colors duration-150 hover:text-gold-lt"
                 data-cta="android-apk"
                 href={ANDROID_PAGE_PATH}
               >

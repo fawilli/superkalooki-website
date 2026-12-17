@@ -6,28 +6,51 @@ import {ANDROID_DOWNLOAD_PUBLIC} from '@/lib/android'
 import {appStoreUrl} from '@/lib/app-store'
 import {useClientPlatform} from '@/hooks/useClientPlatform'
 import {useRelatedAppInstalled} from '@/hooks/useRelatedAppInstalled'
+import {CONSENT_CHANGED_EVENT, OPEN_COOKIE_SETTINGS_EVENT, readConsent} from '@/lib/consent'
 import Link from 'next/link'
 import {useEffect, useState} from 'react'
 
 /**
  * Mobile download bar. Hidden while the hero App Store control is on screen.
+ * Deferred until cookie consent is saved so the first-visit strip stays unobstructed.
  * Platform pairing keeps two actions max: Open + primary acquire.
  * Android install-confirmed: Open is gold; acquire stays available as outline.
  */
 export function StickyDownloadBar() {
-  const [visible, setVisible] = useState(false)
+  const [heroCleared, setHeroCleared] = useState(false)
+  const [consentReady, setConsentReady] = useState(false)
+  const [cookieUiOpen, setCookieUiOpen] = useState(false)
   const platform = useClientPlatform()
   const installState = useRelatedAppInstalled()
   const installed = installState === 'installed'
+  const visible = consentReady && !cookieUiOpen && heroCleared
+
+  useEffect(() => {
+    const syncConsent = () => {
+      const existing = Boolean(readConsent())
+      setConsentReady(existing)
+      if (existing) setCookieUiOpen(false)
+    }
+    const onOpenCookieUi = () => setCookieUiOpen(true)
+    syncConsent()
+    window.addEventListener(CONSENT_CHANGED_EVENT, syncConsent)
+    window.addEventListener(OPEN_COOKIE_SETTINGS_EVENT, onOpenCookieUi)
+    window.addEventListener('storage', syncConsent)
+    return () => {
+      window.removeEventListener(CONSENT_CHANGED_EVENT, syncConsent)
+      window.removeEventListener(OPEN_COOKIE_SETTINGS_EVENT, onOpenCookieUi)
+      window.removeEventListener('storage', syncConsent)
+    }
+  }, [])
 
   useEffect(() => {
     const hero = document.querySelector('[data-cta-campaign="website_hero"]')
     if (!hero) {
-      const id = requestAnimationFrame(() => setVisible(true))
+      const id = requestAnimationFrame(() => setHeroCleared(true))
       return () => cancelAnimationFrame(id)
     }
     const observer = new IntersectionObserver(
-      ([entry]) => setVisible(!entry.isIntersecting),
+      ([entry]) => setHeroCleared(!entry.isIntersecting),
       {threshold: 0.2},
     )
     observer.observe(hero)

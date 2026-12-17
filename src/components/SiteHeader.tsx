@@ -1,6 +1,7 @@
 'use client'
 
 import {AndroidMark} from '@/components/AndroidMark'
+import {useClientPlatform} from '@/hooks/useClientPlatform'
 import {ANDROID_DOWNLOAD_PUBLIC} from '@/lib/android'
 import {appStoreUrl} from '@/lib/app-store'
 import Image from 'next/image'
@@ -28,6 +29,8 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
   const router = useRouter()
+  const platform = useClientPlatform()
+  const androidPrimary = platform === 'android' && ANDROID_DOWNLOAD_PUBLIC
 
   function go(href: string) {
     router.push(href)
@@ -72,7 +75,7 @@ export function SiteHeader() {
                   <Link
                     href={item.href}
                     aria-current={current ? 'page' : undefined}
-                    className={`block whitespace-nowrap px-3 py-2 text-[0.9375rem] font-medium no-underline ${
+                    className={`flex min-h-11 items-center whitespace-nowrap px-3 text-[0.9375rem] font-medium no-underline ${
                       current ? 'text-gold' : 'text-ivory-dark hover:text-gold'
                     }`}
                   >
@@ -92,8 +95,14 @@ export function SiteHeader() {
             >
               <InstagramIcon />
             </a>
-            {ANDROID_DOWNLOAD_PUBLIC ? <AndroidLink className="hidden lg:inline-flex" /> : null}
-            <AppStoreLink />
+            {androidPrimary ? (
+              <AndroidLink tone="gold" />
+            ) : (
+              <>
+                {ANDROID_DOWNLOAD_PUBLIC ? <AndroidLink className="hidden lg:inline-flex" /> : null}
+                <AppStoreLink />
+              </>
+            )}
             <button
               aria-controls="mobile-menu"
               aria-expanded={open}
@@ -165,20 +174,22 @@ function AppStoreLink({className = ''}: {className?: string}) {
 
 function AndroidLink({
   className = '',
+  tone = 'outline',
   onClick,
 }: {
   className?: string
+  tone?: 'gold' | 'outline'
   onClick?: (event: MouseEvent<HTMLAnchorElement>) => void
 }) {
   return (
     <Link
       aria-label="Download Super Kalooki for Android"
-      className={`sk-btn sk-btn--outline ${className}`}
+      className={`sk-btn ${tone === 'gold' ? 'sk-btn--gold' : 'sk-btn--outline'} ${className}`}
       href="/android/"
       onClick={onClick}
     >
       <AndroidMark className="size-[18px] shrink-0" />
-      Android
+      Download
     </Link>
   )
 }

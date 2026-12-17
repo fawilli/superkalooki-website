@@ -37,8 +37,16 @@ export function AndroidApkDownload({
           </p>
           <ol className="text-[0.9375rem] text-ivory/70 leading-relaxed space-y-2 list-decimal pl-5 m-0">
             <li>Tap Download for Android.</li>
-            <li>Open the file when it finishes. It usually appears at the bottom of the screen.</li>
-            <li>Tap Install. If your phone asks for permission, tap Allow, then Install.</li>
+            <li>Open the APK when it finishes. It usually appears at the bottom of the screen or in your Downloads.</li>
+            <li>
+              If Android asks to allow installs from this browser or source, open that setting, turn on{' '}
+              <strong className="font-semibold text-ivory/85">Install unknown apps</strong> for this app, then
+              return here.
+            </li>
+            <li>
+              Tap Install. If Play Protect shows a warning for an app outside Google Play, choose Install anyway
+              (or More details → Install anyway) to finish.
+            </li>
           </ol>
         </div>
       ) : null}

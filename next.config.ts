@@ -46,11 +46,19 @@ const nextConfig: NextConfig = {
     ]
   },
   async redirects() {
-    return articleSlugs.map((slug) => ({
-      source: `/${slug}`,
-      destination: `/blog/${slug}`,
-      permanent: true,
-    }))
+    return [
+      {
+        source: '/:path*',
+        has: [{type: 'host', value: 'www.superkalooki.com'}],
+        destination: 'https://superkalooki.com/:path*',
+        permanent: true,
+      },
+      ...articleSlugs.map((slug) => ({
+        source: `/${slug}`,
+        destination: `/blog/${slug}`,
+        permanent: true,
+      })),
+    ]
   },
 }
 

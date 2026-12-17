@@ -6,6 +6,7 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: 'Contact',
   description: 'Contact Super Kalooki support, privacy, and general inquiries.',
+  alternates: {canonical: '/contact/'},
 }
 
 const contacts = [

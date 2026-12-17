@@ -62,7 +62,8 @@ function loadAnalytics() {
 }
 
 /**
- * Free first-party cookie banner + Consent Mode v2 bridge.
+ * Free first-party cookie strip + Consent Mode v2 bridge.
+ * Compact bottom bar so store CTAs and the sticky download bar stay reachable.
  * Preference is stored in a cookie + localStorage — no third-party CMP.
  */
 export function CookieConsent() {
@@ -116,43 +117,46 @@ export function CookieConsent() {
     <div
       aria-describedby="sk-cookie-desc"
       aria-labelledby="sk-cookie-title"
-      className="fixed inset-x-0 bottom-0 z-[100] p-4 sm:p-5"
+      className="fixed inset-x-0 bottom-0 z-[100] border-t border-white/15 bg-[rgba(2,14,9,0.94)] px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_32px_rgba(0,0,0,0.35)] backdrop-blur-md sm:px-4"
       role="dialog"
     >
-      <div className="sk-glass-strong mx-auto max-w-3xl rounded-tile p-4 text-ivory sm:p-6">
-        <h2 className="font-display m-0 mb-2 text-2xl text-ivory" id="sk-cookie-title">
-          Cookie preferences
-        </h2>
-        <p className="text-sm text-ivory/65 leading-relaxed m-0 mb-4" id="sk-cookie-desc">
-          We use necessary cookies to run the site. With your permission we also use analytics cookies (Google
-          Analytics and Microsoft Clarity) to understand usage. See our{' '}
-          <Link className="text-gold hover:text-gold-lt underline-offset-2 hover:underline" href="/cookie-policy/">
-            Cookie Policy
-          </Link>
-          .
-        </p>
+      <div className="mx-auto flex max-w-5xl flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+        <div className="min-w-0 flex-1">
+          <h2 className="m-0 text-sm font-semibold text-ivory" id="sk-cookie-title">
+            Cookies
+          </h2>
+          <p className="m-0 mt-0.5 text-xs leading-snug text-ivory/65 sm:text-[0.8125rem]" id="sk-cookie-desc">
+            Necessary cookies keep the site running. Analytics (GA4 + Clarity) are optional.{' '}
+            <Link className="text-gold underline-offset-2 hover:underline" href="/cookie-policy/">
+              Cookie Policy
+            </Link>
+          </p>
+        </div>
 
-        <label className="flex items-start gap-3 mb-5 cursor-pointer min-h-11">
-          <input
-            checked={draftAnalytics}
-            className="mt-1 size-4 accent-[var(--color-gold)]"
-            type="checkbox"
-            onChange={(e) => setDraftAnalytics(e.target.checked)}
-          />
-          <span className="text-sm text-ivory/80 leading-snug">
-            <strong className="text-ivory font-semibold">Analytics</strong> — help us improve Super Kalooki.com
-            (GA4 + Clarity). Recommended; uncheck to decline.
+        <label className="inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 self-start sm:self-center">
+          <span className="grid size-11 shrink-0 place-items-center">
+            <input
+              checked={draftAnalytics}
+              className="size-5 accent-[var(--color-gold)]"
+              type="checkbox"
+              onChange={(e) => setDraftAnalytics(e.target.checked)}
+            />
           </span>
+          <span className="pr-1 text-sm text-ivory/85">Analytics</span>
         </label>
 
-        <div className="sk-consent-actions flex flex-wrap gap-2">
-          <button className="sk-btn sk-btn--glass" type="button" onClick={() => save(true)}>
+        <div className="flex flex-wrap gap-2 sm:shrink-0">
+          <button className="sk-btn sk-btn--gold min-h-11 px-4 text-sm" type="button" onClick={() => save(true)}>
             Accept
           </button>
-          <button className="sk-btn sk-btn--glass" type="button" onClick={() => save(draftAnalytics)}>
-            Customize
+          <button
+            className="sk-btn sk-btn--outline min-h-11 px-4 text-sm"
+            type="button"
+            onClick={() => save(draftAnalytics)}
+          >
+            Save
           </button>
-          <button className="sk-btn sk-btn--glass" type="button" onClick={() => save(false)}>
+          <button className="sk-btn sk-btn--glass min-h-11 px-4 text-sm" type="button" onClick={() => save(false)}>
             Reject
           </button>
         </div>
@@ -164,7 +168,7 @@ export function CookieConsent() {
 export function CookieSettingsLink({className = ''}: {className?: string}) {
   return (
     <button
-      className={`bg-transparent border-0 p-0 cursor-pointer text-inherit font-inherit ${className}`}
+      className={`inline-flex min-h-11 items-center bg-transparent border-0 p-0 cursor-pointer text-inherit font-inherit ${className}`}
       type="button"
       onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS_EVENT))}
     >

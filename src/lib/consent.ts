@@ -34,6 +34,7 @@ export function writeConsent(analytics: boolean): ConsentState {
   const raw = JSON.stringify(next)
   window.localStorage.setItem(CONSENT_STORAGE_KEY, raw)
   document.cookie = `${CONSENT_STORAGE_KEY}=${encodeURIComponent(raw)}; path=/; max-age=${CONSENT_COOKIE_MAX_AGE}; SameSite=Lax`
+  window.dispatchEvent(new Event(CONSENT_CHANGED_EVENT))
   return next
 }
 
@@ -84,3 +85,5 @@ export function applyGtagConsent(analytics: boolean) {
 }
 
 export const OPEN_COOKIE_SETTINGS_EVENT = 'sk-open-cookie-settings'
+/** Fired after `writeConsent` so chrome (e.g. sticky download bar) can reappear. */
+export const CONSENT_CHANGED_EVENT = 'sk-cookie-consent-changed'

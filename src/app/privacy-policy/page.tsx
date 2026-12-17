@@ -6,6 +6,7 @@ import {join} from 'node:path'
 export const metadata: Metadata = {
   title: 'Privacy Policy',
   description: 'Privacy Policy for Super Kalooki and superkalooki.com.',
+  alternates: {canonical: '/privacy-policy/'},
 }
 
 export default function PrivacyPolicyPage() {
