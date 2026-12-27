@@ -1,5 +1,6 @@
 import {SiteFooter} from '@/components/SiteFooter'
 import {SiteHeader} from '@/components/SiteHeader'
+import {wrapHtmlTables} from '@/lib/wrap-html-tables'
 
 type Props = {
   eyebrow: string
@@ -25,7 +26,7 @@ export function LegalPage({eyebrow, title, html}: Props) {
         </header>
         <div
           className="prose prose-stone max-w-none"
-          dangerouslySetInnerHTML={{__html: html}}
+          dangerouslySetInnerHTML={{__html: wrapHtmlTables(html)}}
         />
       </main>
       <SiteFooter />

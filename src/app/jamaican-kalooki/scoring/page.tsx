@@ -57,6 +57,7 @@ export default function ScoringPage() {
       </p>
 
       <h2>Card penalty values</h2>
+      <div className="sk-table-scroll">
       <table>
         <thead>
           <tr>
@@ -87,6 +88,7 @@ export default function ScoringPage() {
           </tr>
         </tbody>
       </table>
+      </div>
 
       <h2>Deadwood</h2>
       <p>

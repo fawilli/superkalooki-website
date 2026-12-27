@@ -30,7 +30,10 @@
 }
 
 :root {
-  --sk-header-offset: calc(64px + env(safe-area-inset-top, 0px));
+  --sk-nav-height: calc(64px + env(safe-area-inset-top, 0px));
+  --sk-open-in-app-height: 0px;
+  --sk-cookie-banner-height: 0px;
+  --sk-header-offset: calc(var(--sk-nav-height) + var(--sk-open-in-app-height));
 }
 
 html {
@@ -55,6 +58,10 @@ body {
   background: var(--color-ivory);
   color: var(--color-text-dark);
   font-family: var(--font-sans);
+}
+
+html[data-sk-cookie-banner] body {
+  padding-bottom: var(--sk-cookie-banner-height);
 }
 
 .font-display {
@@ -95,22 +102,39 @@ body {
   text-decoration-thickness: 2px;
 }
 
-/* Expand inline link hit areas on touch without changing desktop flow */
-@media (pointer: coarse) {
-  .prose a {
-    padding-block: 0.65rem;
-    margin-block: -0.65rem;
-    padding-inline: 0.2rem;
-    margin-inline: -0.2rem;
-  }
+.sk-inline-link,
+main p a,
+.prose a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 0.15rem;
 }
 
-.prose table {
+.sk-table-scroll {
   display: block;
+  width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
 }
 
-.prose thead th {
+.prose table,
+.sk-table-scroll table {
+  display: table;
+  width: max-content;
+  min-width: 100%;
+  max-width: none;
+}
+
+.prose :where(th, td),
+.sk-table-scroll :where(th, td) {
+  white-space: nowrap;
+}
+
+.prose thead th,
+.sk-table-scroll thead th {
   background: rgba(228, 188, 59, 0.12);
   white-space: nowrap;
 }

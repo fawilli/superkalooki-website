@@ -42,11 +42,11 @@ export default async function FaqPage() {
           </h1>
           <p className="text-text-mid mt-4 mb-0 leading-relaxed">
             Short answers about Jamaican Kalooki (Contract Rummy) and Super Kalooki. For the full ruleset see{' '}
-            <Link className="text-green-link font-semibold hover:text-gold-deep underline-offset-2 hover:underline" href="/rules/">
+            <Link className="sk-inline-link text-green-link font-semibold hover:text-gold-deep underline-offset-2 hover:underline" href="/rules/">
               Jamaican Kalooki Rules
             </Link>{' '}
             or{' '}
-            <Link className="text-green-link font-semibold hover:text-gold-deep underline-offset-2 hover:underline" href="/jamaican-kalooki/">
+            <Link className="sk-inline-link text-green-link font-semibold hover:text-gold-deep underline-offset-2 hover:underline" href="/jamaican-kalooki/">
               What is Jamaican Kalooki?
             </Link>
             .

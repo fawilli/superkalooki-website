@@ -94,7 +94,7 @@ export default async function PlayPage({searchParams}: {searchParams: PlaySearch
             Same Jamaican Contract Rummy rules: nine deals, changing contracts, lowest score wins. Google’s AI features
             use the same{' '}
             <a
-              className="text-gold font-semibold no-underline hover:text-gold-lt"
+              className="sk-inline-link text-gold font-semibold no-underline hover:text-gold-lt"
               href="https://developers.google.com/search/docs/appearance/ai-features"
               rel="noopener noreferrer"
             >
@@ -115,7 +115,7 @@ export default async function PlayPage({searchParams}: {searchParams: PlaySearch
               <p className="text-ivory/60 leading-relaxed mb-4">
                 Open the Super Kalooki App Store listing and tap Get. The app is free on iPhone and iPad. Entertainment
                 only — no real money, gambling, or prizes. Practice{' '}
-                <Link className="text-gold font-semibold no-underline hover:text-gold-lt" href="/jamaican-kalooki/tacking/">
+                <Link className="sk-inline-link text-gold font-semibold no-underline hover:text-gold-lt" href="/jamaican-kalooki/tacking/">
                   call and tack
                 </Link>{' '}
                 in Solo, then host a live table.
@@ -124,7 +124,7 @@ export default async function PlayPage({searchParams}: {searchParams: PlaySearch
                 <li>Nine contract deals (333 → 4444)</li>
                 <li>
                   Sets, runs, calling, and{' '}
-                  <Link className="text-gold font-semibold no-underline hover:text-gold-lt" href="/jamaican-kalooki/tacking/">
+                  <Link className="sk-inline-link text-gold font-semibold no-underline hover:text-gold-lt" href="/jamaican-kalooki/tacking/">
                     tacking
                   </Link>
                 </li>

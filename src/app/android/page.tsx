@@ -35,7 +35,7 @@ export default function AndroidDownloadPage() {
       <JsonLd data={jsonLd} />
       <SiteHeader />
       <main id="main-content">
-        <section className="px-5 pt-[calc(var(--sk-header-offset)+2rem)] pb-16 sm:px-8 lg:px-12">
+        <section className="px-5 pt-[calc(var(--sk-header-offset)+2rem)] pb-[calc(4rem+var(--sk-cookie-banner-height,0px))] sm:px-8 lg:px-12">
           <div className="max-w-xl mx-auto">
             <p className="text-[0.75rem] font-medium tracking-[0.18em] uppercase text-gold/80 mb-3">
               Android
@@ -59,7 +59,7 @@ export default function AndroidDownloadPage() {
 
             <p className="text-ivory/55 text-sm m-0">
               On iPhone or iPad, use the{' '}
-              <Link className="text-gold hover:text-gold-lt" href="/play/">
+              <Link className="sk-inline-link text-gold hover:text-gold-lt" href="/play/">
                 App Store download
               </Link>
               .

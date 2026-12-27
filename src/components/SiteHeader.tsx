@@ -53,7 +53,7 @@ export function SiteHeader() {
           <Link
             href="/"
             aria-label="Super Kalooki – Homepage"
-            className="flex min-h-11 shrink-0 items-center gap-3 no-underline"
+            className="flex min-h-11 min-w-11 shrink-0 items-center gap-3 no-underline"
           >
             <Image
               src="/app-icon.png"
@@ -99,7 +99,11 @@ export function SiteHeader() {
               <AndroidLink tone="gold" />
             ) : (
               <>
-                {ANDROID_DOWNLOAD_PUBLIC ? <AndroidLink className="hidden lg:inline-flex" /> : null}
+                {ANDROID_DOWNLOAD_PUBLIC ? (
+                  <span className="hidden lg:contents">
+                    <AndroidLink />
+                  </span>
+                ) : null}
                 <AppStoreLink />
               </>
             )}
@@ -117,7 +121,7 @@ export function SiteHeader() {
         </div>
       </nav>
       {open ? (
-        <div className="fixed inset-0 z-40 lg:hidden" id="mobile-menu">
+        <div className="fixed inset-0 z-[48] lg:hidden" id="mobile-menu">
           <button
             aria-label="Close menu overlay"
             className="absolute inset-0 border-0 bg-[rgba(2,14,9,0.55)]"

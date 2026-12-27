@@ -6,7 +6,7 @@ import {SiteHeader} from '@/components/SiteHeader'
 import {StoreBadges} from '@/components/StoreBadges'
 import {appStoreUrl} from '@/lib/app-store'
 import {DIFFERENTIATION_FAQS} from '@/lib/jamaican-kalooki'
-import {formatDate, getArticles} from '@/lib/content'
+import {getArticles} from '@/lib/content'
 import {faqPageJsonLd, graphJsonLd, mobileApplicationJsonLd, organizationJsonLd} from '@/lib/json-ld'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -85,7 +85,7 @@ export default async function HomePage() {
         {/* Hero: brand + copy + real card fan (product vernacular) */}
         <section
           aria-labelledby="hero-heading"
-          className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-felt-deep pt-[calc(var(--sk-header-offset)+2rem)] pb-14 sm:pb-16 lg:pb-20"
+          className="relative isolate flex min-h-[100svh] items-start overflow-hidden bg-felt-deep pt-[calc(var(--sk-header-offset)+1.25rem)] pb-[calc(1.5rem+var(--sk-cookie-banner-height,0px))] sm:items-center sm:pt-[calc(var(--sk-header-offset)+2rem)] sm:pb-[calc(4rem+var(--sk-cookie-banner-height,0px))] lg:pb-20"
         >
           <div
             aria-hidden="true"
@@ -158,13 +158,13 @@ export default async function HomePage() {
               <p className="text-ivory/65 leading-relaxed mb-6">
                 Super Kalooki is that table on iOS and Android — calls, private live games, and solo practice against bots. Start with{' '}
                 <Link
-                  className="text-gold hover:text-gold-lt underline-offset-2 hover:underline"
+                  className="sk-inline-link text-gold hover:text-gold-lt underline-offset-2 hover:underline"
                   href="/jamaican-kalooki/"
                 >
                   What is Jamaican Kalooki?
                 </Link>{' '}
                 or the{' '}
-                <Link className="text-gold hover:text-gold-lt underline-offset-2 hover:underline" href="/rules/">
+                <Link className="sk-inline-link text-gold hover:text-gold-lt underline-offset-2 hover:underline" href="/rules/">
                   full rules
                 </Link>
                 .
@@ -256,11 +256,11 @@ export default async function HomePage() {
             <p className="text-ivory/55 leading-relaxed">
               Super Kalooki involves no real-money wagering, no cash prizes, and no gambling. Optional public
               leaderboard wins are opt-in display names only. See our{' '}
-              <Link className="text-gold hover:text-gold-lt" href="/privacy-policy/">
+              <Link className="sk-inline-link text-gold hover:text-gold-lt" href="/privacy-policy/">
                 Privacy Policy
               </Link>{' '}
               and{' '}
-              <Link className="text-gold hover:text-gold-lt" href="/terms-and-conditions/">
+              <Link className="sk-inline-link text-gold hover:text-gold-lt" href="/terms-and-conditions/">
                 Terms
               </Link>
               .
@@ -299,9 +299,6 @@ export default async function HomePage() {
                   className="sk-article group"
                   href={`/blog/${article.slug}/`}
                 >
-                  <p className="text-[0.75rem] font-medium tracking-widest uppercase text-gold/70 m-0 mb-2">
-                    {formatDate(article.publishedAt)}
-                  </p>
                   <h3 className="text-[1.05rem] font-semibold text-ivory leading-snug text-pretty m-0 mb-2 group-hover:text-gold-lt transition-colors">
                     {article.title}
                   </h3>

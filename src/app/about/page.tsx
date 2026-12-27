@@ -56,11 +56,11 @@ export default function AboutPage() {
           </p>
           <p className="text-ivory/65 leading-relaxed">
             Want the full contracts and scoring? See the{' '}
-            <Link className="text-gold hover:text-gold-lt" href="/rules/">
+            <Link className="sk-inline-link text-gold hover:text-gold-lt" href="/rules/">
               rules
             </Link>
             . Common questions live in the{' '}
-            <Link className="text-gold hover:text-gold-lt" href="/faq/">
+            <Link className="sk-inline-link text-gold hover:text-gold-lt" href="/faq/">
               FAQ
             </Link>
             .
@@ -88,11 +88,11 @@ export default function AboutPage() {
           <StoreBadges campaign="website_about" />
           <p className="mt-10 text-sm text-ivory/45">
             Press or partnership inquiries:{' '}
-            <a className="text-gold hover:text-gold-lt" href="mailto:superkalookigame@gmail.com">
+            <a className="sk-inline-link text-gold hover:text-gold-lt" href="mailto:superkalookigame@gmail.com">
               superkalookigame@gmail.com
             </a>
             . Or visit{' '}
-            <Link className="text-gold hover:text-gold-lt" href="/contact/">
+            <Link className="sk-inline-link text-gold hover:text-gold-lt" href="/contact/">
               Contact
             </Link>
             .

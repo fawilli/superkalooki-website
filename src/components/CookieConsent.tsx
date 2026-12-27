@@ -7,7 +7,7 @@ import {
   writeConsent,
 } from '@/lib/consent'
 import Link from 'next/link'
-import {useEffect, useState} from 'react'
+import {useEffect, useRef, useState} from 'react'
 
 const GA_MEASUREMENT = 'G-SL2JT4PC9T'
 const GA_TAG = 'GT-KFHT9GHL'
@@ -70,6 +70,7 @@ export function CookieConsent() {
   const [ready, setReady] = useState(false)
   const [open, setOpen] = useState(false)
   const [draftAnalytics, setDraftAnalytics] = useState(true)
+  const bannerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const existing = readConsent()
@@ -111,54 +112,88 @@ export function CookieConsent() {
     }
   }
 
+  useEffect(() => {
+    const root = document.documentElement
+    if (!ready || !open) {
+      delete root.dataset.skCookieBanner
+      root.style.removeProperty('--sk-cookie-banner-height')
+      return
+    }
+
+    const node = bannerRef.current
+    const sync = () => {
+      const height = node?.getBoundingClientRect().height ?? 0
+      root.style.setProperty('--sk-cookie-banner-height', `${Math.ceil(height)}px`)
+    }
+
+    root.dataset.skCookieBanner = '1'
+    sync()
+    const observer = node ? new ResizeObserver(sync) : null
+    if (node && observer) observer.observe(node)
+    window.addEventListener('resize', sync)
+
+    return () => {
+      observer?.disconnect()
+      window.removeEventListener('resize', sync)
+      delete root.dataset.skCookieBanner
+      root.style.removeProperty('--sk-cookie-banner-height')
+    }
+  }, [open, ready])
+
   if (!ready || !open) return null
 
   return (
     <div
+      ref={bannerRef}
       aria-describedby="sk-cookie-desc"
       aria-labelledby="sk-cookie-title"
-      className="fixed inset-x-0 bottom-0 z-[100] border-t border-white/15 bg-[rgba(2,14,9,0.94)] px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_32px_rgba(0,0,0,0.35)] backdrop-blur-md sm:px-4"
+      className="fixed inset-x-0 bottom-0 z-[100] border-t border-white/15 bg-[rgba(2,14,9,0.94)] px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-8px_32px_rgba(0,0,0,0.35)] backdrop-blur-md sm:px-4 sm:pt-3 sm:pb-[max(0.75rem,env(safe-area-inset-bottom))]"
       role="dialog"
     >
-      <div className="mx-auto flex max-w-5xl flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+      <div className="mx-auto flex max-w-5xl flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
         <div className="min-w-0 flex-1">
-          <h2 className="m-0 text-sm font-semibold text-ivory" id="sk-cookie-title">
+          <h2 className="m-0 text-sm font-semibold text-ivory max-sm:sr-only" id="sk-cookie-title">
             Cookies
           </h2>
-          <p className="m-0 mt-0.5 text-xs leading-snug text-ivory/65 sm:text-[0.8125rem]" id="sk-cookie-desc">
-            Necessary cookies keep the site running. Analytics (GA4 + Clarity) are optional.{' '}
-            <Link className="text-gold underline-offset-2 hover:underline" href="/cookie-policy/">
+          <p className="m-0 text-xs leading-snug text-ivory/65 sm:mt-0.5 sm:text-[0.8125rem]" id="sk-cookie-desc">
+            <span className="sm:hidden">Necessary cookies stay on. Analytics optional. </span>
+            <span className="hidden sm:inline">
+              Necessary cookies keep the site running. Analytics (GA4 + Clarity) are optional.{' '}
+            </span>
+            <Link className="sk-inline-link text-gold underline-offset-2 hover:underline" href="/cookie-policy/">
               Cookie Policy
             </Link>
           </p>
         </div>
 
-        <label className="inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 self-start sm:self-center">
-          <span className="grid size-11 shrink-0 place-items-center">
-            <input
-              checked={draftAnalytics}
-              className="size-5 accent-[var(--color-gold)]"
-              type="checkbox"
-              onChange={(e) => setDraftAnalytics(e.target.checked)}
-            />
-          </span>
-          <span className="pr-1 text-sm text-ivory/85">Analytics</span>
-        </label>
+        <div className="flex items-center gap-2 sm:shrink-0">
+          <label className="inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5">
+            <span className="grid size-11 shrink-0 place-items-center">
+              <input
+                checked={draftAnalytics}
+                className="size-5 accent-[var(--color-gold)]"
+                type="checkbox"
+                onChange={(e) => setDraftAnalytics(e.target.checked)}
+              />
+            </span>
+            <span className="pr-0.5 text-sm text-ivory/85">Analytics</span>
+          </label>
 
-        <div className="flex flex-wrap gap-2 sm:shrink-0">
-          <button className="sk-btn sk-btn--gold min-h-11 px-4 text-sm" type="button" onClick={() => save(true)}>
-            Accept
-          </button>
-          <button
-            className="sk-btn sk-btn--outline min-h-11 px-4 text-sm"
-            type="button"
-            onClick={() => save(draftAnalytics)}
-          >
-            Save
-          </button>
-          <button className="sk-btn sk-btn--glass min-h-11 px-4 text-sm" type="button" onClick={() => save(false)}>
-            Reject
-          </button>
+          <div className="flex min-w-0 flex-1 gap-1.5 sm:flex-none sm:gap-2">
+            <button className="sk-btn sk-btn--gold min-h-11 flex-1 px-2.5 text-sm sm:flex-none sm:px-4" type="button" onClick={() => save(true)}>
+              Accept
+            </button>
+            <button
+              className="sk-btn sk-btn--outline min-h-11 flex-1 px-2.5 text-sm sm:flex-none sm:px-4"
+              type="button"
+              onClick={() => save(draftAnalytics)}
+            >
+              Save
+            </button>
+            <button className="sk-btn sk-btn--glass min-h-11 flex-1 px-2.5 text-sm sm:flex-none sm:px-4" type="button" onClick={() => save(false)}>
+              Reject
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -168,7 +203,7 @@ export function CookieConsent() {
 export function CookieSettingsLink({className = ''}: {className?: string}) {
   return (
     <button
-      className={`inline-flex min-h-11 items-center bg-transparent border-0 p-0 cursor-pointer text-inherit font-inherit ${className}`}
+      className={`inline-flex min-h-11 min-w-11 items-center bg-transparent border-0 px-1 cursor-pointer text-inherit font-inherit ${className}`}
       type="button"
       onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS_EVENT))}
     >

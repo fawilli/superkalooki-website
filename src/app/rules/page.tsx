@@ -16,6 +16,7 @@ import {
   organizationJsonLd,
   webPageJsonLd,
 } from '@/lib/json-ld'
+import {wrapHtmlTables} from '@/lib/wrap-html-tables'
 import type {Metadata} from 'next'
 import Link from 'next/link'
 import {readFileSync} from 'node:fs'
@@ -87,7 +88,7 @@ export default function RulesPage() {
 
         <div
           className="prose prose-stone max-w-none"
-          dangerouslySetInnerHTML={{__html: html}}
+          dangerouslySetInnerHTML={{__html: wrapHtmlTables(html)}}
         />
 
         <nav aria-label="Related guides" className="mt-12 pt-8 border-t border-black/[0.08]">

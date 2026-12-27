@@ -3,7 +3,7 @@
 import {OpenInAppButton} from '@/components/OpenInAppButton'
 import {useClientPlatform} from '@/hooks/useClientPlatform'
 import {useRelatedAppInstalled} from '@/hooks/useRelatedAppInstalled'
-import {useSyncExternalStore} from 'react'
+import {useEffect, useRef, useSyncExternalStore} from 'react'
 
 const DISMISS_KEY = 'sk_open_in_app_dismissed'
 const dismissListeners = new Set<() => void>()
@@ -67,9 +67,46 @@ export function OpenInAppPrompt({variant = 'installed'}: {variant?: 'installed'}
     ? 'Open the app for the full table — faster than the browser.'
     : 'Open the app if it is on this phone. Otherwise grab it below.'
 
+  return <OpenInAppPromptBanner body={body} installed={installed} title={title} />
+}
+
+function OpenInAppPromptBanner({
+  body,
+  installed,
+  title,
+}: {
+  body: string
+  installed: boolean
+  title: string
+}) {
+  const ref = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const root = document.documentElement
+    const node = ref.current
+    const sync = () => {
+      const height = node?.getBoundingClientRect().height ?? 0
+      root.style.setProperty('--sk-open-in-app-height', `${Math.ceil(height)}px`)
+    }
+
+    root.dataset.skOpenBanner = installed ? 'installed' : 'soft'
+    sync()
+    const observer = node ? new ResizeObserver(sync) : null
+    if (node && observer) observer.observe(node)
+    window.addEventListener('resize', sync)
+
+    return () => {
+      observer?.disconnect()
+      window.removeEventListener('resize', sync)
+      delete root.dataset.skOpenBanner
+      root.style.removeProperty('--sk-open-in-app-height')
+    }
+  }, [installed])
+
   return (
     <div
-      className="fixed inset-x-0 top-0 z-[60] px-3 pt-[max(0.5rem,env(safe-area-inset-top))] lg:hidden"
+      ref={ref}
+      className="fixed inset-x-0 top-[var(--sk-nav-height)] z-[45] px-3 pt-2 lg:hidden"
       role="region"
       aria-label="Open in Super Kalooki"
       data-sk-open-in-app={installed ? 'installed' : 'soft'}

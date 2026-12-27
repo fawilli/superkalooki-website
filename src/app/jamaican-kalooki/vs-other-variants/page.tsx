@@ -50,7 +50,7 @@ export default function VsOtherVariantsPage() {
         Contract Rummy with nine deals and Jamaican scoring — not Kalooki 40 or Kalooki 51.
       </p>
 
-      <div className="overflow-x-auto my-8">
+      <div className="sk-table-scroll my-8">
         <table>
           <thead>
             <tr>

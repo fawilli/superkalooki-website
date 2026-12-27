@@ -43,7 +43,7 @@ export function SiteFooter() {
           {links.map((item) => (
             <li key={item.href}>
               <Link
-                className="inline-flex min-h-11 items-center text-sm font-normal text-white/60 no-underline transition-colors duration-150 hover:text-gold"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center px-1 text-sm font-normal text-white/60 no-underline transition-colors duration-150 hover:text-gold"
                 href={item.href}
               >
                 {item.label}
@@ -52,7 +52,7 @@ export function SiteFooter() {
           ))}
           <li>
             <a
-              className="inline-flex min-h-11 items-center text-sm font-semibold text-gold no-underline transition-colors duration-150 hover:text-gold-lt"
+              className="inline-flex min-h-11 min-w-11 items-center px-1 text-sm font-semibold text-gold no-underline transition-colors duration-150 hover:text-gold-lt"
               data-cta="app-store"
               data-cta-campaign="website_footer"
               href={appStoreUrl('website_footer')}
@@ -65,7 +65,7 @@ export function SiteFooter() {
           {ANDROID_DOWNLOAD_PUBLIC ? (
             <li>
               <Link
-                className="inline-flex min-h-11 items-center text-sm font-semibold text-gold no-underline transition-colors duration-150 hover:text-gold-lt"
+                className="inline-flex min-h-11 min-w-11 items-center px-1 text-sm font-semibold text-gold no-underline transition-colors duration-150 hover:text-gold-lt"
                 data-cta="android-apk"
                 href={ANDROID_PAGE_PATH}
               >

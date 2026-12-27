@@ -60,7 +60,7 @@ export default function ContactPage() {
           Crofts Hill Holdings LLC, Florida, United States
         </p>
         <p className="mt-6">
-          <Link className="text-green-link hover:text-gold-deep underline-offset-2 hover:underline" href="/faq/">
+          <Link className="sk-inline-link text-green-link hover:text-gold-deep underline-offset-2 hover:underline" href="/faq/">
             Browse the FAQ →
           </Link>
         </p>

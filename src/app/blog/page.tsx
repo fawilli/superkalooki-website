@@ -1,6 +1,6 @@
 import {SiteFooter} from '@/components/SiteFooter'
 import {SiteHeader} from '@/components/SiteHeader'
-import {formatDate, getArticles} from '@/lib/content'
+import {getArticles} from '@/lib/content'
 import type {Metadata} from 'next'
 import Link from 'next/link'
 
@@ -35,9 +35,6 @@ export default async function BlogPage() {
                 href={`/blog/${article.slug}/`}
                 className="sk-article min-h-11"
               >
-                <p className="text-[0.75rem] font-medium tracking-[0.1em] uppercase text-gold-deep mb-2 m-0">
-                  {formatDate(article.publishedAt)}
-                </p>
                 <h2 className="text-lg font-semibold text-text-dark m-0 mb-2">{article.title}</h2>
                 <p className="text-text-mid m-0 text-[0.9375rem] leading-relaxed">{article.excerpt}</p>
               </Link>
